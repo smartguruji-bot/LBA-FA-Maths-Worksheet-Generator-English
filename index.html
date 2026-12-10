@@ -1,422 +1,1044 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123b70">
-<title>SmartGuruji | FLN Mathematics Practice Sheet Generator 2026–27</title>
-<style>
-  body{margin:0;padding:12px;background:#e8eef6;font-family:Arial,Helvetica,sans-serif;color:#172033}
-  #sgflnmath26_app,#sgflnmath26_app *{box-sizing:border-box}
-  #sgflnmath26_app{max-width:1120px;margin:12px auto;padding:18px;background:#f5f8fc;border:1px solid #d5deea;border-radius:18px;font-size:18px;line-height:1.55}
-  #sgflnmath26_app .sgflnmath26_header{padding:24px 18px;border-radius:14px;text-align:center;color:#fff;background:linear-gradient(130deg,#123b70,#087e8b);margin-bottom:18px}
-  #sgflnmath26_app .sgflnmath26_kicker{display:inline-block;background:#ffffff25;border:1px solid #ffffff55;border-radius:30px;padding:4px 14px;font-weight:700;font-size:15px}
-  #sgflnmath26_app h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:12px 0 7px}
-  #sgflnmath26_app .sgflnmath26_subtitle{margin:0;color:#e0f2fe;font-weight:600}
-  #sgflnmath26_app .sgflnmath26_panel{background:#fff;border:1px solid #dce4ee;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 3px 12px #1720330a}
-  #sgflnmath26_app .sgflnmath26_panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid #edf2f8;padding-bottom:10px;margin-bottom:15px}
-  #sgflnmath26_app h2{font-size:23px;margin:0;color:#123b70}
-  #sgflnmath26_app .sgflnmath26_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:12px 0}
-  #sgflnmath26_app .sgflnmath26_field{display:flex;flex-direction:column;gap:6px;min-width:0}
-  #sgflnmath26_app label{font-weight:700;font-size:16px;color:#334155}
-  #sgflnmath26_app input,#sgflnmath26_app select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #bdcadd;border-radius:9px;background:#fbfdff;color:#142033;font:inherit;font-size:16px}
-  #sgflnmath26_app input:focus,#sgflnmath26_app select:focus{outline:3px solid #bfdbfe;border-color:#2563eb}
-  #sgflnmath26_app .sgflnmath26_hint{font-size:14px;color:#526176;background:#f1f6fc;border-left:4px solid #3b82f6;border-radius:7px;padding:10px 12px;margin:12px 0}
-  #sgflnmath26_app .sgflnmath26_guide{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px;margin:12px 0;color:#1e3a8a}
-  #sgflnmath26_app .sgflnmath26_guide ul{margin:7px 0 0;padding-left:22px}
-  #sgflnmath26_app .sgflnmath26_actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  #sgflnmath26_app button{border:0;border-radius:9px;padding:11px 15px;font:700 16px Arial,sans-serif;cursor:pointer;color:#fff;min-height:44px}
-  #sgflnmath26_app button:disabled{opacity:.45;cursor:not-allowed}
-  #sgflnmath26_app .sgflnmath26_primary{background:#1d4ed8}
-  #sgflnmath26_app .sgflnmath26_purple{background:#6d28d9}
-  #sgflnmath26_app .sgflnmath26_green{background:#047857}
-  #sgflnmath26_app .sgflnmath26_amber{background:#b45309}
-  #sgflnmath26_app .sgflnmath26_teal{background:#0f766e}
-  #sgflnmath26_app .sgflnmath26_gray{background:#475569}
-  #sgflnmath26_app .sgflnmath26_status{min-height:25px;color:#047857;font-weight:700;margin-top:10px}
-  #sgflnmath26_app .sgflnmath26_hidden{display:none!important}
-  #sgflnmath26_app .sgflnmath26_outputbar{background:#14263f;color:#fff;padding:12px 15px;border-radius:9px;margin:15px 0;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
-  #sgflnmath26_app .sgflnmath26_sheet{position:relative;background:#fff;color:#111827;border:1.8px solid #1f2937;border-radius:7px;padding:22px;margin:15px 0 25px;overflow:hidden;break-after:page;page-break-after:always}
-  #sgflnmath26_app .sgflnmath26_sheet:last-child{break-after:auto;page-break-after:auto}
-  #sgflnmath26_app .sgflnmath26_watermark{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:58px;font-weight:900;letter-spacing:4px;color:#64748b0d;white-space:nowrap;pointer-events:none}
-  #sgflnmath26_app .sgflnmath26_sheetinner{position:relative;z-index:1}
-  #sgflnmath26_app .sgflnmath26_sheethead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid #172033;padding-bottom:9px;margin-bottom:12px}
-  #sgflnmath26_app .sgflnmath26_brand{font-size:21px;font-weight:900;color:#174a82}
-  #sgflnmath26_app .sgflnmath26_sheetname{font-weight:800;font-size:19px;text-align:right}
-  #sgflnmath26_app .sgflnmath26_details{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;margin:10px 0 13px;font-size:15px}
-  #sgflnmath26_app .sgflnmath26_lobanner{background:#edf5ff;border:1px solid #9bbce5;padding:9px 12px;border-radius:6px;font-weight:700;margin:10px 0}
-  #sgflnmath26_app .sgflnmath26_instructions{background:#fffbea;border:1px dashed #c18a18;padding:9px 12px;border-radius:6px;margin:10px 0 14px;font-size:15px}
-  #sgflnmath26_app .sgflnmath26_question{border:1px solid #d4dce7;border-radius:7px;padding:12px 14px;margin:11px 0;background:#fff;break-inside:avoid;page-break-inside:avoid}
-  #sgflnmath26_app .sgflnmath26_qtitle{font-weight:800;margin:0 0 8px;color:#14263f}
-  #sgflnmath26_app .sgflnmath26_lo{display:inline-block;background:#dbeafe;color:#164e91;border:1px solid #93c5fd;border-radius:5px;padding:1px 7px;margin-right:7px;font-size:14px}
-  #sgflnmath26_app .sgflnmath26_work{height:55px;border-bottom:1px dotted #64748b;margin:7px 0}
-  #sgflnmath26_app .sgflnmath26_work.tall{height:82px}
-  #sgflnmath26_app .sgflnmath26_numrow{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0}
-  #sgflnmath26_app .sgflnmath26_chip{border:1.5px solid #334155;border-radius:5px;padding:4px 11px;font-weight:800;background:#fff}
-  #sgflnmath26_app .sgflnmath26_vertical{display:inline-block;min-width:130px;border:1px solid #64748b;border-radius:5px;padding:8px 14px;text-align:right;font:700 21px 'Courier New',monospace}
-  #sgflnmath26_app .sgflnmath26_vline{border-top:2px solid #111;margin-top:5px;padding-top:22px}
-  #sgflnmath26_app .sgflnmath26_table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
-  #sgflnmath26_app .sgflnmath26_table th,#sgflnmath26_app .sgflnmath26_table td{border:1px solid #475569;padding:7px;text-align:left}
-  #sgflnmath26_app .sgflnmath26_table th{background:#eef2f7}
-  #sgflnmath26_app .sgflnmath26_footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #94a3b8;padding-top:8px;margin-top:16px;font-size:14px;color:#475569}
-  #sgflnmath26_app .sgflnmath26_key{background:#f0fdfa;border:1.5px solid #0f766e;border-radius:9px;padding:16px;margin:14px 0}
-  #sgflnmath26_app .sgflnmath26_keyitem{padding:8px 0;border-bottom:1px dashed #a7b8c5}
-  #sgflnmath26_app .sgflnmath26_keyitem:last-child{border-bottom:0}
-  #sgflnmath26_app .sgflnmath26_small{font-size:14px;color:#526176}
-  #sgflnmath26_app .sgflnmath26_footnote{text-align:center;color:#526176;padding:12px;font-size:14px}
-  @media(max-width:760px){#sgflnmath26_app{padding:11px;font-size:17px}#sgflnmath26_app .sgflnmath26_grid{grid-template-columns:1fr}#sgflnmath26_app .sgflnmath26_panel{padding:13px}#sgflnmath26_app .sgflnmath26_sheet{padding:13px}#sgflnmath26_app .sgflnmath26_details{grid-template-columns:1fr}#sgflnmath26_app .sgflnmath26_actions button{flex:1 1 100%}}
-  @page{size:A4 portrait;margin:12mm}
-  @media print{
-    body{background:#fff!important;padding:0!important}
-    body *{visibility:hidden!important}
-    #sgflnmath26_printarea,#sgflnmath26_printarea *{visibility:visible!important}
-    #sgflnmath26_printarea{position:absolute;left:0;top:0;width:100%;margin:0!important;padding:0!important}
-    #sgflnmath26_printarea .sgflnmath26_sheet{border:0;border-radius:0;box-shadow:none;margin:0;padding:0;min-height:0}
-    #sgflnmath26_printarea .sgflnmath26_watermark{color:#64748b0b}
-    #sgflnmath26_app .sgflnmath26_key{border:0;padding:0}
-    #sgflnmath26_app .sgflnmath26_question{break-inside:avoid;page-break-inside:avoid}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartGuruji FLN Mathematics practice sheet generator for Classes 4 to 10, covering LO-1 to LO-4.">
+  <title>SmartGuruji – FLN Maths Practice Sheet Generator 2026-27</title>
+  <style>
+    /* All component styles are scoped to #sgflnmath26_app. */
+    body {
+      margin: 0;
+      padding: 12px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #sgflnmath26_app,
+    #sgflnmath26_app *,
+    #sgflnmath26_app *::before,
+    #sgflnmath26_app *::after { box-sizing: border-box; }
+    #sgflnmath26_app {
+      max-width: 1120px;
+      margin: 10px auto;
+      padding: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    #sgflnmath26_app .sgflnmath26_hidden { display: none !important; }
+    #sgflnmath26_app .sgflnmath26_header {
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(130deg, #1e3a8a, #0f766e);
+      box-shadow: 0 8px 24px rgba(30, 58, 138, .17);
+    }
+    #sgflnmath26_app .sgflnmath26_badge {
+      display: inline-block;
+      padding: 4px 13px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .3px;
+    }
+    #sgflnmath26_app .sgflnmath26_main_title {
+      margin: 0 0 6px;
+      color: #fff;
+      font-size: clamp(23px, 4vw, 34px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    #sgflnmath26_app .sgflnmath26_subtitle { margin: 0; color: #dbeafe; font-size: 16px; font-weight: 600; }
+    #sgflnmath26_app .sgflnmath26_panel {
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(15,23,42,.045);
+    }
+    #sgflnmath26_app .sgflnmath26_panel_head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #eff6ff;
+    }
+    #sgflnmath26_app .sgflnmath26_panel_title { margin: 0; color: #0f172a; font-size: 21px; font-weight: 800; }
+    #sgflnmath26_app .sgflnmath26_grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 700px) {
+      #sgflnmath26_app .sgflnmath26_grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      #sgflnmath26_app .sgflnmath26_grid2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    #sgflnmath26_app .sgflnmath26_field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    #sgflnmath26_app .sgflnmath26_label { color: #334155; font-size: 15px; font-weight: 750; }
+    #sgflnmath26_app .sgflnmath26_input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      outline: none;
+      background: #f8fafc;
+      color: #0f172a;
+      font: inherit;
+      font-size: 15px;
+    }
+    #sgflnmath26_app .sgflnmath26_input:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,.13); }
+    #sgflnmath26_app .sgflnmath26_readonly { background: #eef2ff; color: #1e40af; font-weight: 800; }
+    #sgflnmath26_app .sgflnmath26_hint { margin: 3px 0 0; color: #64748b; font-size: 13px; }
+    #sgflnmath26_app .sgflnmath26_guide {
+      padding: 15px 17px;
+      margin-bottom: 17px;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #2563eb;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    #sgflnmath26_app .sgflnmath26_guide_head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    #sgflnmath26_app .sgflnmath26_guide ul { margin: 6px 0 0; padding-left: 22px; }
+    #sgflnmath26_app .sgflnmath26_guide li { margin: 5px 0; }
+    #sgflnmath26_app .sgflnmath26_lo_summary { display: grid; grid-template-columns: 1fr; gap: 9px; margin: 0 0 15px; }
+    @media (min-width: 700px) { #sgflnmath26_app .sgflnmath26_lo_summary { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    #sgflnmath26_app .sgflnmath26_lo_item { padding: 10px 12px; border: 1px solid #dbeafe; border-radius: 9px; background: #f8fbff; }
+    #sgflnmath26_app .sgflnmath26_lo_item strong { display: block; margin-bottom: 2px; color: #1d4ed8; }
+    #sgflnmath26_app .sgflnmath26_actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+    #sgflnmath26_app .sgflnmath26_btn {
+      flex: 1 1 175px;
+      min-height: 43px;
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .12s ease, opacity .15s ease;
+    }
+    #sgflnmath26_app .sgflnmath26_btn:hover:not(:disabled) { transform: translateY(-1px); }
+    #sgflnmath26_app .sgflnmath26_btn:disabled { opacity: .42; cursor: not-allowed; }
+    #sgflnmath26_app .sgflnmath26_btn_small { flex: 0 0 auto; min-height: 37px; padding: 7px 12px; font-size: 14px; }
+    #sgflnmath26_app .sgflnmath26_blue { background: #2563eb; }
+    #sgflnmath26_app .sgflnmath26_purple { background: #7c3aed; }
+    #sgflnmath26_app .sgflnmath26_green { background: #059669; }
+    #sgflnmath26_app .sgflnmath26_amber { background: #d97706; }
+    #sgflnmath26_app .sgflnmath26_teal { background: #0f766e; }
+    #sgflnmath26_app .sgflnmath26_red { background: #dc2626; }
+    #sgflnmath26_app .sgflnmath26_sky { flex: 0 0 auto; background: #0284c7; }
+    #sgflnmath26_app .sgflnmath26_status { min-height: 24px; margin-top: 12px; color: #047857; font-size: 14px; font-weight: 750; }
+    #sgflnmath26_app .sgflnmath26_preview_bar,
+    #sgflnmath26_app .sgflnmath26_key_bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+    }
+    #sgflnmath26_app .sgflnmath26_key_bar { background: #134e4a; }
+    #sgflnmath26_app .sgflnmath26_tip { color: #fde68a; }
+    #sgflnmath26_app .sgflnmath26_sheet {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      margin-bottom: 26px;
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+      background: #fff;
+      color: #111827;
+      box-shadow: 0 6px 20px rgba(15,23,42,.08);
+    }
+    #sgflnmath26_app .sgflnmath26_watermark {
+      position: absolute;
+      top: 48%; left: 50%; z-index: 0;
+      transform: translate(-50%,-50%) rotate(-30deg);
+      color: rgba(100,116,139,.055);
+      font-size: 68px; font-weight: 900; letter-spacing: 4px;
+      white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    #sgflnmath26_app .sgflnmath26_sheet_inner { position: relative; z-index: 1; }
+    #sgflnmath26_app .sgflnmath26_sheet_top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid #0f172a; }
+    #sgflnmath26_app .sgflnmath26_brand { color: #1e40af; font-size: 18px; font-weight: 850; }
+    #sgflnmath26_app .sgflnmath26_sheet_no { padding: 3px 9px; border: 1px solid #475569; border-radius: 5px; background: #f1f5f9; font-size: 13px; font-weight: 750; }
+    #sgflnmath26_app .sgflnmath26_meta { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 10px 0 12px; }
+    #sgflnmath26_app .sgflnmath26_meta_item { min-width: 0; padding: 6px 8px; border: 1px solid #64748b; overflow-wrap: anywhere; font-size: 13px; }
+    #sgflnmath26_app .sgflnmath26_outcome { padding: 9px 11px; margin-bottom: 11px; border: 1px solid #334155; border-radius: 6px; background: #f8fafc; font-size: 14px; }
+    #sgflnmath26_app .sgflnmath26_instructions { padding: 8px 11px; margin-bottom: 13px; border: 1px dashed #ca8a04; border-radius: 6px; background: #fefce8; font-size: 13px; }
+    #sgflnmath26_app .sgflnmath26_activity { padding: 12px 13px; margin-bottom: 11px; border: 1px solid #cbd5e1; border-radius: 7px; background: rgba(255,255,255,.96); break-inside: avoid; page-break-inside: avoid; }
+    #sgflnmath26_app .sgflnmath26_activity_title { margin: 0 0 8px; color: #0f172a; font-size: 15px; font-weight: 800; }
+    #sgflnmath26_app .sgflnmath26_tag { display: inline-block; padding: 1px 7px; margin-right: 6px; border: 1px solid #7dd3fc; border-radius: 5px; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 800; }
+    #sgflnmath26_app .sgflnmath26_vertical_grid { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0; }
+    #sgflnmath26_app .sgflnmath26_vertical { min-width: 115px; padding: 8px 13px; border: 1px solid #64748b; border-radius: 5px; background: #fff; font-family: "Courier New", monospace; font-size: 19px; font-weight: 750; text-align: right; }
+    #sgflnmath26_app .sgflnmath26_math_line { min-height: 28px; padding-top: 4px; margin-top: 3px; border-top: 2px solid #111827; }
+    #sgflnmath26_app .sgflnmath26_workbox { min-height: 58px; margin: 6px 0; border: 1px solid #64748b; border-radius: 4px; background: #fff; }
+    #sgflnmath26_app .sgflnmath26_answer_line { height: 27px; margin: 4px 0; border-bottom: 1px dotted #64748b; }
+    #sgflnmath26_app .sgflnmath26_chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    #sgflnmath26_app .sgflnmath26_chip { padding: 3px 10px; border: 1.5px solid #1e293b; border-radius: 5px; background: #fff; font-weight: 800; }
+    #sgflnmath26_app .sgflnmath26_table { width: 100%; margin: 8px 0; border-collapse: collapse; font-size: 13px; }
+    #sgflnmath26_app .sgflnmath26_table th,
+    #sgflnmath26_app .sgflnmath26_table td { padding: 6px 8px; border: 1px solid #334155; text-align: left; }
+    #sgflnmath26_app .sgflnmath26_table th { background: #f1f5f9; font-weight: 800; }
+    #sgflnmath26_app .sgflnmath26_steps { padding: 8px 10px; margin-top: 8px; border: 1px dashed #64748b; border-radius: 5px; background: #f8fafc; font-size: 13px; }
+    #sgflnmath26_app .sgflnmath26_steps p { margin: 5px 0; }
+    #sgflnmath26_app .sgflnmath26_graph { display: grid; gap: 7px; max-width: 500px; margin: 10px 0; }
+    #sgflnmath26_app .sgflnmath26_graph_row { display: grid; grid-template-columns: minmax(75px,100px) 1fr 34px; align-items: center; gap: 8px; font-size: 13px; }
+    #sgflnmath26_app .sgflnmath26_graph_track { height: 17px; border: 1px solid #475569; background: #f1f5f9; }
+    #sgflnmath26_app .sgflnmath26_graph_bar { height: 100%; background: #93c5fd; border-right: 1px solid #1e40af; }
+    #sgflnmath26_app .sgflnmath26_observation { padding: 11px; margin-top: 17px; border: 1.5px solid #1e293b; border-radius: 7px; background: #f8fafc; }
+    #sgflnmath26_app .sgflnmath26_observation h3 { margin: 0 0 7px; font-size: 15px; }
+    #sgflnmath26_app .sgflnmath26_sheet_footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 8px; margin-top: 12px; border-top: 1px solid #94a3b8; color: #475569; font-size: 12px; }
+    #sgflnmath26_app .sgflnmath26_key_sheet { padding: 17px; margin-bottom: 18px; border: 2px solid #0f766e; border-radius: 9px; background: #fff; }
+    #sgflnmath26_app .sgflnmath26_key_sheet h3 { margin: 0 0 9px; padding-bottom: 7px; border-bottom: 2px solid #0f766e; color: #0f766e; font-size: 17px; }
+    #sgflnmath26_app .sgflnmath26_key_item { padding: 7px 0; border-bottom: 1px dashed #cbd5e1; font-size: 14px; }
+    #sgflnmath26_app .sgflnmath26_key_item:last-child { border-bottom: 0; }
+    #sgflnmath26_app .sgflnmath26_footer { padding: 14px 8px 4px; border-top: 1px solid #cbd5e1; color: #64748b; text-align: center; font-size: 13px; }
+    @media (max-width: 520px) {
+      #sgflnmath26_app { padding: 11px; }
+      #sgflnmath26_app .sgflnmath26_panel { padding: 14px; }
+      #sgflnmath26_app .sgflnmath26_meta { grid-template-columns: 1fr; }
+      #sgflnmath26_app .sgflnmath26_sheet { padding: 13px; }
+      #sgflnmath26_app .sgflnmath26_graph_row { grid-template-columns: 70px 1fr 28px; gap: 5px; }
+    }
+  </style>
 </head>
 <body>
 <div id="sgflnmath26_app">
   <header class="sgflnmath26_header">
-    <span class="sgflnmath26_kicker">FLN 2026–27 • Mathematics</span>
-    <h1>SmartGuruji – FLN Maths Practice Sheet Generator</h1>
-    <p class="sgflnmath26_subtitle">English Practice Worksheets | Classes 4 to 10 | LO-1 to LO-4</p>
+    <div class="sgflnmath26_badge">FLN 2026–27 • Mathematics Practice Tool</div>
+    <h1 class="sgflnmath26_main_title">SmartGuruji – FLN Maths Practice Sheet Generator</h1>
+    <p class="sgflnmath26_subtitle">Classes 4 to 10 | Learning Outcomes LO-1 to LO-4 | English Medium</p>
   </header>
 
-  <section class="sgflnmath26_panel">
-    <div class="sgflnmath26_panelhead">
-      <h2>Worksheet Settings</h2>
-      <button type="button" class="sgflnmath26_gray" id="sgflnmath26_guidebtn">Teacher Instructions</button>
+  <section class="sgflnmath26_panel" aria-label="Practice sheet settings">
+    <div class="sgflnmath26_panel_head">
+      <h2 class="sgflnmath26_panel_title">Create a Mathematics Practice Sheet</h2>
+      <button type="button" id="sgflnmath26_btn_guide" class="sgflnmath26_btn sgflnmath26_sky sgflnmath26_btn_small">Teacher Instructions</button>
     </div>
-    <div class="sgflnmath26_guide sgflnmath26_hidden" id="sgflnmath26_guide">
-      <strong>How to use this generator</strong>
+
+    <div id="sgflnmath26_guide" class="sgflnmath26_guide sgflnmath26_hidden" role="region" aria-label="Teacher instructions">
+      <div class="sgflnmath26_guide_head">
+        <strong>Teacher Guide – FLN Mathematics 2026–27</strong>
+        <button type="button" id="sgflnmath26_close_guide" class="sgflnmath26_btn sgflnmath26_red sgflnmath26_btn_small" aria-label="Close teacher guide">Close</button>
+      </div>
       <ul>
-        <li>Select the class, practice level, learning outcome and number of questions.</li>
-        <li>Classes 4–5 use numbers up to 999. Classes 6–10 use numbers up to 9999 for LO-1 and LO-2.</li>
-        <li>LO-2 includes addition, subtraction, multiplication and division.</li>
-        <li>LO-3 word-problem practice is mapped to Classes 4–5 in the supplied FLN chart. For Classes 6–10, use LO-3 only as optional remedial practice if required.</li>
-        <li>LO-4 covers real-life mathematics: time, money, measurement and data handling.</li>
-        <li>Student worksheets do not show answers. Use Teacher Answer Key for checking.</li>
-        <li>Use Print Worksheet or Save as PDF. In the print dialog, choose “Save as PDF” to save a PDF copy.</li>
+        <li><strong>LO-1 – Number Sense:</strong> Read, write and understand numbers. The chart's number bands are 1–99 and 100–999 for Classes 4–5, and 1–999 and 100–9,999 for Classes 6–10.</li>
+        <li><strong>LO-2 – Operations:</strong> Practise addition, subtraction, multiplication and division. Multiplication and division tasks include one-digit and two-digit factors/divisors, and oral multiplication facts.</li>
+        <li><strong>LO-3 – Word Problems:</strong> Solve practical story problems using addition, subtraction, multiplication and division.</li>
+        <li><strong>LO-4 – Mathematics in Daily Life:</strong> Apply mathematics to time, money, measurement and data (tables and simple graphs).</li>
+        <li><strong>Grade number limits:</strong> Questions involving the main number range use numbers up to 999 in Classes 4–5 and up to 9,999 in Classes 6–10. LO-4 contexts use suitable everyday amounts and units.</li>
+        <li><strong>Question level:</strong> Guided, Standard and Challenge are extra differentiation settings in this tool. They do not represent additional outcomes in the supplied chart.</li>
+        <li><strong>Printing:</strong> Use “Print Student Worksheet”. To save a PDF, select “Save as PDF” in the browser print window. The answer key is printed separately.</li>
       </ul>
     </div>
 
-    <div class="sgflnmath26_hint">
-      <strong>Outcome alignment:</strong> LO-1 Number sense (retained from the supplied reference generator; not visible in the uploaded chart crop); LO-2 basic operations; LO-3 word problems; LO-4 application in daily life.
+    <div class="sgflnmath26_lo_summary" aria-label="Four FLN mathematics learning outcomes">
+      <div class="sgflnmath26_lo_item"><strong>LO-1: Number Sense</strong>Read, write, compare, expand and understand numbers.</div>
+      <div class="sgflnmath26_lo_item"><strong>LO-2: Basic Operations</strong>Addition, subtraction, multiplication and division.</div>
+      <div class="sgflnmath26_lo_item"><strong>LO-3: Word Problems</strong>Use the four basic operations to solve story problems.</div>
+      <div class="sgflnmath26_lo_item"><strong>LO-4: Daily-Life Maths</strong>Time, money, measurement and data interpretation.</div>
     </div>
 
-    <div class="sgflnmath26_grid">
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_class">A. Class</label>
-        <select id="sgflnmath26_class">
-          <option value="4">Class 4</option><option value="5">Class 5</option>
-          <option value="6">Class 6</option><option value="7">Class 7</option>
-          <option value="8" selected>Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option>
-        </select>
+    <form id="sgflnmath26_form" onsubmit="return false;">
+      <div class="sgflnmath26_grid">
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_class">A. Select Class</label>
+          <select id="sgflnmath26_class" class="sgflnmath26_input">
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6" selected>Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+          <p id="sgflnmath26_class_hint" class="sgflnmath26_hint">Maximum number: 9,999 (four-digit range).</p>
+        </div>
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_subject">B. Subject</label>
+          <input id="sgflnmath26_subject" class="sgflnmath26_input sgflnmath26_readonly" value="Mathematics" readonly>
+        </div>
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_level">C. Question Level</label>
+          <select id="sgflnmath26_level" class="sgflnmath26_input">
+            <option value="guided">Guided Practice</option>
+            <option value="standard" selected>Standard Practice</option>
+            <option value="challenge">Challenge Practice</option>
+          </select>
+        </div>
       </div>
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_level">B. Practice Level</label>
-        <select id="sgflnmath26_level">
-          <option value="beginner">Foundation</option><option value="practice" selected>Practice</option><option value="challenge">Challenge</option>
-        </select>
+
+      <div class="sgflnmath26_grid">
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_type">D. Practice Sheet Type</label>
+          <select id="sgflnmath26_type" class="sgflnmath26_input">
+            <option value="single" selected>One Learning Outcome</option>
+            <option value="all">All Four LOs (LO-1 to LO-4)</option>
+            <option value="skill">Specific Skill</option>
+            <option value="mixed">Mixed Practice Sheet</option>
+          </select>
+        </div>
+        <div class="sgflnmath26_field" id="sgflnmath26_lo_wrap">
+          <label class="sgflnmath26_label" for="sgflnmath26_lo">E. Select Learning Outcome</label>
+          <select id="sgflnmath26_lo" class="sgflnmath26_input">
+            <option value="LO-1">LO-1: Number Sense</option>
+            <option value="LO-2">LO-2: Basic Operations</option>
+            <option value="LO-3">LO-3: Word Problems</option>
+            <option value="LO-4">LO-4: Daily-Life Mathematics</option>
+          </select>
+        </div>
+        <div class="sgflnmath26_field sgflnmath26_hidden" id="sgflnmath26_skill_wrap">
+          <label class="sgflnmath26_label" for="sgflnmath26_skill">E. Select Skill</label>
+          <select id="sgflnmath26_skill" class="sgflnmath26_input">
+            <option value="numbers">Number Reading, Writing and Place Value (LO-1)</option>
+            <option value="add">Addition (LO-2)</option>
+            <option value="sub">Subtraction (LO-2)</option>
+            <option value="mul">Multiplication (LO-2)</option>
+            <option value="div">Division (LO-2)</option>
+            <option value="word">Word Problems (LO-3)</option>
+            <option value="time">Time and Clock (LO-4)</option>
+            <option value="money">Money and Shopping (LO-4)</option>
+            <option value="measurement">Measurement (LO-4)</option>
+            <option value="data">Data and Graphs (LO-4)</option>
+          </select>
+        </div>
       </div>
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_type">C. Worksheet Type</label>
-        <select id="sgflnmath26_type">
-          <option value="single" selected>One Learning Outcome</option>
-          <option value="all">All applicable LOs</option>
-          <option value="mixed">Mixed Practice</option>
-          <option value="skill">One Skill Focus</option>
-        </select>
+
+      <div class="sgflnmath26_grid sgflnmath26_grid2">
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_number_band">F. LO-1 Number Band</label>
+          <select id="sgflnmath26_number_band" class="sgflnmath26_input">
+            <option value="all">Full Grade Range</option>
+            <option value="lower">Lower Number Band</option>
+            <option value="upper">Higher Number Band</option>
+          </select>
+          <p id="sgflnmath26_band_hint" class="sgflnmath26_hint">For LO-1 questions: 1–999 or 100–9,999.</p>
+        </div>
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_sheet_count">G. Number of Practice Sheets</label>
+          <select id="sgflnmath26_sheet_count" class="sgflnmath26_input">
+            <option value="1" selected>1 Sheet</option>
+            <option value="2">2 Sheets</option>
+            <option value="3">3 Sheets</option>
+            <option value="5">5 Sheets</option>
+          </select>
+        </div>
       </div>
-    </div>
-    <div class="sgflnmath26_grid">
-      <div class="sgflnmath26_field" id="sgflnmath26_lofield">
-        <label for="sgflnmath26_lo">D. Learning Outcome</label>
-        <select id="sgflnmath26_lo">
-          <option value="LO-1">LO-1: Number Sense</option>
-          <option value="LO-2">LO-2: Basic Mathematical Operations</option>
-          <option value="LO-3">LO-3: Word Problems</option>
-          <option value="LO-4">LO-4: Mathematics in Daily Life</option>
-        </select>
+
+      <div class="sgflnmath26_grid">
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_activity_count">H. Number of Questions per Sheet</label>
+          <select id="sgflnmath26_activity_count" class="sgflnmath26_input">
+            <option value="10" selected>10 Questions</option>
+            <option value="15">15 Questions</option>
+            <option value="20">20 Questions</option>
+            <option value="25">25 Questions</option>
+          </select>
+        </div>
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_student">Student Name (Optional)</label>
+          <input id="sgflnmath26_student" class="sgflnmath26_input" type="text" maxlength="80" placeholder="Enter student name">
+        </div>
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_school">School Name (Optional)</label>
+          <input id="sgflnmath26_school" class="sgflnmath26_input" type="text" maxlength="120" placeholder="Enter school name">
+        </div>
       </div>
-      <div class="sgflnmath26_field sgflnmath26_hidden" id="sgflnmath26_skillfield">
-        <label for="sgflnmath26_skill">E. Skill Focus</label>
-        <select id="sgflnmath26_skill">
-          <option value="number">Number sense and place value</option>
-          <option value="add">Addition</option><option value="sub">Subtraction</option>
-          <option value="mul">Multiplication</option><option value="div">Division</option>
-          <option value="word">Word problems</option><option value="time">Time</option>
-          <option value="money">Money</option><option value="measure">Measurement</option><option value="data">Data handling</option>
-        </select>
+
+      <div class="sgflnmath26_grid sgflnmath26_grid2">
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_date">Date</label>
+          <input id="sgflnmath26_date" class="sgflnmath26_input" type="date">
+        </div>
+        <div class="sgflnmath26_field">
+          <label class="sgflnmath26_label" for="sgflnmath26_teacher">Teacher Name (Optional)</label>
+          <input id="sgflnmath26_teacher" class="sgflnmath26_input" type="text" maxlength="80" placeholder="Enter teacher name">
+        </div>
       </div>
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_sheets">F. Number of Worksheets</label>
-        <select id="sgflnmath26_sheets"><option>1</option><option>2</option><option>3</option><option>5</option></select>
+
+      <div class="sgflnmath26_actions">
+        <button type="button" id="sgflnmath26_generate" class="sgflnmath26_btn sgflnmath26_blue">Generate Practice Sheet</button>
+        <button type="button" id="sgflnmath26_another" class="sgflnmath26_btn sgflnmath26_purple" disabled>Generate Another Set</button>
+        <button type="button" id="sgflnmath26_print" class="sgflnmath26_btn sgflnmath26_green" disabled>Print Student Worksheet</button>
+        <button type="button" id="sgflnmath26_pdf" class="sgflnmath26_btn sgflnmath26_amber" disabled>Save Worksheet as PDF</button>
+        <button type="button" id="sgflnmath26_key" class="sgflnmath26_btn sgflnmath26_teal" disabled>Teacher Answer Key</button>
+        <button type="button" id="sgflnmath26_reset" class="sgflnmath26_btn sgflnmath26_red">Reset / Clear</button>
       </div>
-    </div>
-    <div class="sgflnmath26_grid">
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_questions">G. Questions per Worksheet</label>
-        <select id="sgflnmath26_questions"><option>8</option><option selected>10</option><option>12</option><option>15</option><option>20</option></select>
-      </div>
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_student">Student Name (optional)</label>
-        <input id="sgflnmath26_student" type="text" maxlength="70" placeholder="Enter student name">
-      </div>
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_school">School Name (optional)</label>
-        <input id="sgflnmath26_school" type="text" maxlength="100" placeholder="Enter school name">
-      </div>
-    </div>
-    <div class="sgflnmath26_grid">
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_date">Date</label>
-        <input id="sgflnmath26_date" type="date">
-      </div>
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_teacher">Teacher Name (optional)</label>
-        <input id="sgflnmath26_teacher" type="text" maxlength="70" placeholder="Enter teacher name">
-      </div>
-      <div class="sgflnmath26_field">
-        <label for="sgflnmath26_topic">Worksheet Language</label>
-        <input id="sgflnmath26_topic" value="English" readonly>
-      </div>
-    </div>
-    <div class="sgflnmath26_actions">
-      <button type="button" class="sgflnmath26_primary" id="sgflnmath26_generate">Generate Practice Sheet</button>
-      <button type="button" class="sgflnmath26_purple" id="sgflnmath26_another" disabled>Generate Another Set</button>
-      <button type="button" class="sgflnmath26_green" id="sgflnmath26_print" disabled>Print Student Worksheet</button>
-      <button type="button" class="sgflnmath26_amber" id="sgflnmath26_pdf" disabled>Save as PDF</button>
-      <button type="button" class="sgflnmath26_teal" id="sgflnmath26_keybtn" disabled>Teacher Answer Key</button>
-      <button type="button" class="sgflnmath26_gray" id="sgflnmath26_reset">Reset</button>
-    </div>
-    <div class="sgflnmath26_status" id="sgflnmath26_status" aria-live="polite"></div>
+      <div id="sgflnmath26_status" class="sgflnmath26_status" role="status" aria-live="polite"></div>
+    </form>
   </section>
 
-  <section id="sgflnmath26_output" class="sgflnmath26_panel sgflnmath26_hidden">
-    <div class="sgflnmath26_outputbar"><strong id="sgflnmath26_previewtitle">Student Worksheets</strong><span>Answers are not printed on student sheets.</span></div>
-    <div id="sgflnmath26_printarea"></div>
+  <section id="sgflnmath26_key_wrap" class="sgflnmath26_panel sgflnmath26_hidden" aria-label="Teacher answer key">
+    <div class="sgflnmath26_key_bar">
+      <strong>Teacher Answer Key – Keep Separate from Student Copies</strong>
+      <div class="sgflnmath26_actions" style="margin:0">
+        <button type="button" id="sgflnmath26_print_key" class="sgflnmath26_btn sgflnmath26_green sgflnmath26_btn_small">Print / Save Answer Key PDF</button>
+        <button type="button" id="sgflnmath26_close_key" class="sgflnmath26_btn sgflnmath26_red sgflnmath26_btn_small">Close</button>
+      </div>
+    </div>
+    <div id="sgflnmath26_key_container"></div>
   </section>
-  <section id="sgflnmath26_keywrap" class="sgflnmath26_panel sgflnmath26_hidden">
-    <div class="sgflnmath26_panelhead"><h2>Teacher Answer Key</h2><div class="sgflnmath26_actions" style="margin:0"><button type="button" class="sgflnmath26_green" id="sgflnmath26_printkey">Print / Save Answer Key</button><button type="button" class="sgflnmath26_gray" id="sgflnmath26_closekey">Close</button></div></div>
-    <div id="sgflnmath26_keyarea"></div>
+
+  <section id="sgflnmath26_output_wrap" class="sgflnmath26_panel sgflnmath26_hidden" aria-label="Generated student worksheets">
+    <div class="sgflnmath26_preview_bar">
+      <span id="sgflnmath26_preview_info"></span>
+      <span class="sgflnmath26_tip">Student worksheets do not display answers.</span>
+    </div>
+    <div id="sgflnmath26_sheets_container"></div>
   </section>
-  <div class="sgflnmath26_footnote">Prepared for Teachers and Students | <strong>SmartGuruji</strong></div>
+  <footer class="sgflnmath26_footer">Prepared for Teachers and Students | <strong>SmartGuruji</strong></footer>
 </div>
 
 <script>
-(function(){
-'use strict';
-const root=document.getElementById('sgflnmath26_app');
-const $=id=>root.querySelector('#sgflnmath26_'+id);
-const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const pick=a=>a[rand(0,a.length-1)];
-const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=rand(0,i);[x[i],x[j]]=[x[j],x[i]];}return x;};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateText=v=>v?new Date(v+'T00:00:00').toLocaleDateString('en-GB'):'________________';
-let currentSheets=[],currentKeys=[];
-function bounds(){const high=Number($('class').value)>=6,level=$('level').value;let min,max;
- if(high){min=level==='beginner'?1000:level==='practice'?1200:1500;max=level==='beginner'?3999:level==='practice'?6999:9999;}
- else{min=level==='beginner'?100:level==='practice'?150:200;max=level==='beginner'?499:level==='practice'?799:999;}
- return {min,max,limit:high?9999:999,digits:high?4:3,high};
-}
-function line(n=1){return '<div class="sgflnmath26_work '+(n>1?'tall':'')+'"></div>'.repeat(n);}
-function vertical(a,b,op){return '<div class="sgflnmath26_vertical">'+a+'<div>'+op+' '+b+'</div><div class="sgflnmath26_vline"></div></div>';}
-function item(lo,title,body,answer,skill){return {lo,title,body,answer,skill};}
-function numberWords(n){
- const ones=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
- const tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
- if(n<20)return ones[n];
- if(n<100)return tens[Math.floor(n/10)]+(n%10?'-'+ones[n%10]:'');
- if(n<1000)return ones[Math.floor(n/100)]+' hundred'+(n%100?' and '+numberWords(n%100):'');
- return ones[Math.floor(n/1000)]+' thousand'+(n%1000?' '+numberWords(n%1000):'');
-}
-function genLO1(b){
- const n=rand(b.min,b.max),m=rand(b.min,b.max),a=rand(b.min,b.max),c=rand(b.min,b.max);
- const arr=Array.from({length:4},()=>rand(b.min,b.max));
- const digits=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,b.digits);
- const big=Number(digits.slice().sort((x,y)=>y-x).join(''));
- const small=Number(digits.slice().sort((x,y)=>x-y).join(''));
- const pos=rand(0,String(n).length-1),pv=Number(String(n)[pos])*10**(String(n).length-1-pos);
- const seqStart=rand(b.min,Math.max(b.min,b.limit-500)),step=pick(b.high?[10,50,100]:[2,5,10,20]);
- return [
- item('LO-1','Write the number names.','<p><strong>'+n+'</strong> = ______________________________</p><p><strong>'+m+'</strong> = ______________________________</p>',numberWords(n)+'; '+numberWords(m),'number'),
- item('LO-1','Write the numerals for the number names.','<p>'+numberWords(a)+' = __________</p><p>'+numberWords(c)+' = __________</p>',a+'; '+c,'number'),
- item('LO-1','Arrange the numbers in ascending order.','<div class="sgflnmath26_numrow">'+arr.map(x=>'<span class="sgflnmath26_chip">'+x+'</span>').join('')+'</div>'+line(),arr.slice().sort((x,y)=>x-y).join(', '),'number'),
- item('LO-1','Arrange the numbers in descending order.','<div class="sgflnmath26_numrow">'+arr.map(x=>'<span class="sgflnmath26_chip">'+x+'</span>').join('')+'</div>'+line(),arr.slice().sort((x,y)=>y-x).join(', '),'number'),
- item('LO-1','Compare the numbers using <, > or =.','<p>'+a+' [ ______ ] '+c+'</p><p>'+n+' [ ______ ] '+m+'</p>',(a<c?'<':a>c?'>':'=')+' ; '+(n<m?'<':n>m?'>':'='),'number'),
- item('LO-1','Write the expanded form.','<p><strong>'+n+'</strong> = _______________________________________</p>',String(n).split('').map((d,i)=>Number(d)*10**(String(n).length-i-1)).filter(x=>x).join(' + '),'number'),
- item('LO-1','Find the place value of the underlined digit.','<p>Number: <strong>'+String(n).slice(0,pos)+'<u>'+String(n)[pos]+'</u>'+String(n).slice(pos+1)+'</strong></p><p>Place value: __________________</p>',pv,'number'),
- item('LO-1','Make the greatest and the smallest possible number using each digit once.','<div class="sgflnmath26_numrow">'+digits.map(x=>'<span class="sgflnmath26_chip">'+x+'</span>').join('')+'</div><p>Greatest: __________ Smallest: __________</p>',big+'; '+small,'number'),
- item('LO-1','Complete the number pattern.','<p>'+seqStart+', '+(seqStart+step)+', '+(seqStart+2*step)+', ________, ________</p>',(seqStart+3*step)+', '+(seqStart+4*step),'number'),
- item('LO-1','Write the predecessor and successor.','<p>________ , <strong>'+n+'</strong> , ________</p>',(n-1)+'; '+(n+1),'number')
- ];
-}
-function genLO2(b){
- const A=rand(Math.floor(b.min*.55),Math.floor(b.max*.7)),B=rand(Math.floor(b.min*.2),Math.floor(b.max*.3));
- const x=rand(12,b.high?99:30),y=rand(2,b.high?25:12),q=rand(2,b.high?20:9),d=rand(2,9),div=q*d;
- const a=rand(b.min,Math.floor(b.limit*.55)),c=rand(100,Math.max(101,b.limit-a));
- const subA=rand(Math.floor(b.limit*.55),b.limit),subB=rand(Math.floor(b.min*.5),Math.max(Math.floor(b.min*.5),subA-1));
- const op=pick(['+','−','×','÷']);
- return [
- item('LO-2','Add the numbers. Show your working.','<div class="sgflnmath26_numrow">'+vertical(A,B,'+')+vertical(a,c,'+')+'</div>',(A+B)+'; '+(a+c),'add'),
- item('LO-2','Subtract the numbers. Show your working.','<div class="sgflnmath26_numrow">'+vertical(subA,subB,'−')+'</div>',subA-subB,'sub'),
- item('LO-2','Multiply. Show the steps.','<div class="sgflnmath26_numrow">'+vertical(x,y,'×')+'</div>',x*y,'mul'),
- item('LO-2','Divide and write the quotient.','<p><strong>'+div+' ÷ '+d+' = ______</strong></p>'+line(),q,'div'),
- item('LO-2','Find the missing number.','<p>'+A+' + ______ = '+(A+B)+'</p><p>'+subA+' − ______ = '+(subA-subB)+'</p>',B+'; '+subB,'add'),
- item('LO-2','Solve the mixed operations.','<p>'+A+' '+op+' '+(op==='×'?x:op==='÷'?d:B)+' = ______</p>'+line(),op==='+'?A+B:op==='−'?A-B:op==='×'?A*x:Math.floor(A/d),'mixed'),
- item('LO-2','Estimate the sum by rounding to the nearest 10.','<p>'+A+' + '+B+' ≈ ______</p>',(Math.round(A/10)*10+Math.round(B/10)*10),'add'),
- item('LO-2','Check the subtraction using addition.','<p>'+subA+' − '+subB+' = ______</p><p>Check: ______ + '+subB+' = '+subA+'</p>',(subA-subB)+'; '+subA,'sub'),
- item('LO-2','Complete the multiplication fact.','<p>'+x+' × ______ = '+(x*y)+'</p>',y,'mul'),
- item('LO-2','Share equally. Find the number in each group.','<p>'+div+' objects are shared equally among '+d+' groups. Each group gets ______.</p>',q,'div'),
- item('LO-2','Find the product.','<p>'+rand(101,Math.min(999,b.limit))+' × '+rand(2,9)+' = ______</p>'+line(),null,'mul'),
- item('LO-2','Find the quotient.','<p>'+(rand(12,90)*rand(2,9))+' ÷ '+pick([2,3,4,5,6,8,9])+' = ______</p>'+line(),null,'div')
- ];
-}
-function genLO3(b){
- const n1=rand(25,Math.min(450,b.limit/2)),n2=rand(20,Math.min(400,b.limit-n1));
- const total=rand(100,Math.min(850,b.limit)),sold=rand(10,Math.max(11,total-1));
- const boxes=rand(4,12),each=rand(5,Math.max(6,Math.floor(b.limit/boxes)));
- const children=rand(3,10),per=rand(5,Math.max(6,Math.floor(b.limit/children)));
- const price=rand(20,100),qty=rand(2,8);
- const problems=[
- item('LO-3','Addition word problem','<p>A school has '+n1+' boys and '+n2+' girls. How many students are there altogether?</p><p>Number sentence: __________________</p>'+line(2),(n1+n2)+' students','word'),
- item('LO-3','Subtraction word problem','<p>A library had '+total+' books. It lent '+sold+' books to students. How many books are left in the library?</p><p>Number sentence: __________________</p>'+line(2),(total-sold)+' books','word'),
- item('LO-3','Multiplication word problem','<p>There are '+boxes+' boxes. Each box contains '+each+' pencils. How many pencils are there in all?</p><p>Number sentence: __________________</p>'+line(2),(boxes*each)+' pencils','word'),
- item('LO-3','Division word problem','<p>'+ (children*per)+' notebooks are shared equally among '+children+' students. How many notebooks does each student get?</p><p>Number sentence: __________________</p>'+line(2),per+' notebooks','word'),
- item('LO-3','Two-step word problem','<p>A shop had '+total+' notebooks. It received '+n1+' more and then sold '+sold+'. How many notebooks remain?</p><p>Show both steps:</p>'+line(2),(total+n1-sold)+' notebooks','word'),
- item('LO-3','Money word problem','<p>One notebook costs ₹'+price+'. What is the cost of '+qty+' notebooks?</p><p>Number sentence: __________________</p>'+line(2),'₹'+(price*qty),'word')
- ];
- return problems;
-}
-function genLO4(b){
- const h=rand(1,10),mins=pick([0,15,30,45]),hours=rand(1,4),extra=pick([10,15,20,30,45]);
- const p1=rand(30,180),p2=rand(20,120),change=rand(10,100),kg=rand(2,8),gram=pick([250,500,750]);
- const l=rand(2,8),ml=pick([250,500,750]);
- const len1=rand(2,9),len2=rand(1,90),table=[rand(8,30),rand(8,30),rand(8,30),rand(8,30)];
- const data=table.map((v,i)=>'<tr><td>'+['Monday','Tuesday','Wednesday','Thursday'][i]+'</td><td>'+v+'</td></tr>').join('');
- const moneyTotal=p1+p2;
- return [
- item('LO-4','Read the time','<p>A clock shows <strong>'+h+':'+String(mins).padStart(2,'0')+'</strong>. Write the time in words.</p><p>Answer: __________________________________</p>',h+':'+String(mins).padStart(2,'0')+' — '+(mins===0?h+' o’clock':h+' '+(mins===15?'quarter past':mins===30?'half past':mins===45?'quarter to '+(h%12+1):'minutes past')),'time'),
- item('LO-4','Convert hours into minutes','<p>'+hours+' hours '+extra+' minutes = ______ minutes</p>'+line(),hours*60+extra,'time'),
- item('LO-4','Calculate elapsed time','<p>A school activity starts at 9:00 a.m. and ends at '+(9+hours)+':'+String(extra).padStart(2,'0')+' a.m. How long does it last?</p>'+line(),hours+' hours '+extra+' minutes','time'),
- item('LO-4','Calculate the total cost','<p>A book costs ₹'+p1+' and a notebook costs ₹'+p2+'. Find the total cost.</p><p>Total = ₹________</p>'+line(), '₹'+moneyTotal,'money'),
- item('LO-4','Find the change','<p>You buy an item for ₹'+p1+' and pay ₹'+(p1+rand(10,100))+'. How much change should you receive?</p>'+line(),'₹'+(rand(10,100)),'money'),
- item('LO-4','Convert kilograms into grams','<p>'+kg+' kg '+gram+' g = ______ grams</p>'+line(),kg*1000+gram+' g','measure'),
- item('LO-4','Add lengths','<p>A ribbon is '+len1+' m '+len2+' cm long. Another ribbon is '+(len1+1)+' m '+(100-len2)+' cm long. Find the total length.</p>'+line(),(len1+len1+1+1)+' m','measure'),
- item('LO-4','Convert litres into millilitres','<p>'+l+' L '+ml+' mL = ______ mL</p>'+line(),l*1000+ml+' mL','measure'),
- item('LO-4','Read the data table','<p>Number of storybooks read by students:</p><table class="sgflnmath26_table"><tr><th>Day</th><th>Books</th></tr>'+data+'</table><p>1) Which day has the highest number? __________</p><p>2) How many books were read altogether? __________</p>', ['Monday','Tuesday','Wednesday','Thursday'][table.indexOf(Math.max(...table))]+'; '+table.reduce((a,v)=>a+v,0),'data'),
- item('LO-4','Solve a daily-life measurement problem','<p>A water container holds '+l+' litres. '+ml+' mL is used. How much water remains in millilitres?</p>'+line(),(l*1000)-ml+' mL','measure'),
- item('LO-4','Compare amounts of money','<p>Riya has ₹'+p1+'. Aman has ₹'+p2+'. Who has more money and how much more?</p>'+line(),(p1>=p2?'Riya':'Aman')+'; ₹'+Math.abs(p1-p2),'money'),
- item('LO-4','Interpret a simple data set','<p>Four teams scored '+table.join(', ')+' points. Find the difference between the highest and lowest scores.</p>'+line(),Math.max(...table)-Math.min(...table),'data')
- ];
-}
-const generators={'LO-1':genLO1,'LO-2':genLO2,'LO-3':genLO3,'LO-4':genLO4};
-const titles={'LO-1':'Number Sense: reading, writing, comparing and understanding numbers','LO-2':'Basic Mathematical Operations: addition, subtraction, multiplication and division','LO-3':'Solving Word Problems using basic mathematical operations','LO-4':'Using Mathematics in Daily Life: time, money, measurement and data'};
-function availableLOs(){
- const cls=Number($('class').value);
- return cls>=6?['LO-1','LO-2','LO-4']:['LO-1','LO-2','LO-3','LO-4'];
-}
-function syncControls(){
- const type=$('type').value;
- $('lofield').classList.toggle('sgflnmath26_hidden',type!=='single');
- $('skillfield').classList.toggle('sgflnmath26_hidden',type!=='skill');
- const allowed=availableLOs();
- if(!allowed.includes($('lo').value))$('lo').value='LO-1';
- $('lo').querySelector('option[value="LO-3"]').disabled=Number($('class').value)>=6;
- $('skill').querySelector('option[value="word"]').disabled=Number($('class').value)>=6;
- if(Number($('class').value)>=6 && $('skill').value==='word')$('skill').value='number';
-}
-function selectPool(type,lo,skill){
- const allowed=availableLOs();
- if(type==='single')return [lo];
- if(type==='all')return allowed;
- if(type==='skill'){
-  if(skill==='number')return ['LO-1'];if(['add','sub','mul','div'].includes(skill))return ['LO-2'];
-  if(skill==='word')return allowed.includes('LO-3')?['LO-3']:['LO-2'];
-  return ['LO-4'];
- }
- return allowed;
-}
-function makeQuestionPool(lo,b){return generators[lo](b);}
-function buildSheet(sheetNo,questions,meta,loLabel){
- let html='<article class="sgflnmath26_sheet"><div class="sgflnmath26_watermark">SmartGuruji</div><div class="sgflnmath26_sheetinner">';
- html+='<div class="sgflnmath26_sheethead"><div><div class="sgflnmath26_brand">SmartGuruji</div><div><strong>FLN Mathematics Practice Worksheet 2026–27</strong></div></div><div class="sgflnmath26_sheetname">Class '+meta.cls+' | Worksheet '+sheetNo+'</div></div>';
- html+='<div class="sgflnmath26_details"><div><strong>Student:</strong> '+esc(meta.student||'________________________')+'</div><div><strong>Date:</strong> '+esc(meta.date)+'</div><div><strong>School:</strong> '+esc(meta.school||'________________________')+'</div><div><strong>Teacher:</strong> '+esc(meta.teacher||'________________________')+'</div></div>';
- html+='<div class="sgflnmath26_lobanner">'+esc(loLabel)+'</div><div class="sgflnmath26_instructions"><strong>Instructions:</strong> Read each question carefully. Show your working wherever needed. Write the correct unit in your final answer.</div>';
- questions.forEach((q,i)=>{html+='<section class="sgflnmath26_question"><p class="sgflnmath26_qtitle"><span class="sgflnmath26_lo">'+q.lo+'</span>Q'+(i+1)+'. '+esc(q.title)+'</p>'+q.body+'</section>';});
- html+='<div class="sgflnmath26_footer"><span>Score: ______ / '+questions.length+'</span><span>Teacher’s Signature: __________________</span><span>SmartGuruji</span></div></div></article>';
- return html;
-}
-function generate(){
- syncControls();
- const cls=Number($('class').value),b=bounds(),type=$('type').value,lo=$('lo').value,skill=$('skill').value;
- const loList=selectPool(type,lo,skill),sheetCount=Number($('sheets').value),count=Number($('questions').value);
- if(cls>=6&&type==='single'&&lo==='LO-3'){ $('status').textContent='LO-3 in the supplied chart is mapped to Classes 4–5.';return; }
- const meta={cls,student:$('student').value.trim(),school:$('school').value.trim(),teacher:$('teacher').value.trim(),date:dateText($('date').value)};
- currentSheets=[];currentKeys=[];
- let out='',keys='';
- for(let s=1;s<=sheetCount;s++){
-  let selected=[];
-  let pool=[];
-  loList.forEach(k=>{if(k==='LO-3'&&cls>=6)return;pool=pool.concat(makeQuestionPool(k,b));});
-  if(type==='skill'){
-   const sk=skill==='number'?'number':skill;
-   pool=pool.filter(q=>q.skill===sk || (sk==='word'&&q.skill==='word'));
+(function () {
+  'use strict';
+
+  var root = document.getElementById('sgflnmath26_app');
+  if (!root) return;
+  var $ = function (id) { return root.querySelector('#sgflnmath26_' + id); };
+
+  var elClass = $('class'), elLevel = $('level'), elType = $('type'), elLO = $('lo');
+  var elSkill = $('skill'), elNumberBand = $('number_band'), elSheetCount = $('sheet_count');
+  var elActivityCount = $('activity_count'), elStudent = $('student'), elSchool = $('school');
+  var elDate = $('date'), elTeacher = $('teacher'), elStatus = $('status');
+  var elOutputWrap = $('output_wrap'), elSheets = $('sheets_container');
+  var elPreview = $('preview_info'), elKeyWrap = $('key_wrap'), elKeyContainer = $('key_container');
+  var elGuide = $('guide'), elLOWrap = $('lo_wrap'), elSkillWrap = $('skill_wrap');
+  var btnGenerate = $('generate'), btnAnother = $('another'), btnPrint = $('print');
+  var btnPdf = $('pdf'), btnKey = $('key'), btnReset = $('reset');
+
+  function randInt(min, max) {
+    min = Math.ceil(min); max = Math.floor(max);
+    if (max < min) { var t = max; max = min; min = t; }
+    return Math.floor(Math.random() * (max - min + 1)) + min;
   }
-  if(!pool.length)pool=makeQuestionPool('LO-1',b);
-  selected=shuffle(pool);
-  while(selected.length<count){selected=selected.concat(shuffle(pool));}
-  selected=selected.slice(0,count);
-  // Replace any intentionally variable answer placeholders with safe generated numeric answers.
-  selected=selected.map(q=>{
-   if(q.answer!==null&&q.answer!==undefined)return q;
-   const m=q.title==='Find the product.'?q.body.match(/(\d+) × (\d+)/):q.body.match(/(\d+) ÷ (\d+)/);
-   if(m){const ans=q.title==='Find the product.'?Number(m[1])*Number(m[2]):Number(m[1])/Number(m[2]);return {...q,answer:ans};}
-   return {...q,answer:'Check the student’s working.'};
-  });
-  const label=type==='single'?titles[lo]:type==='skill'?'Skill focus: '+$('skill').selectedOptions[0].textContent:type==='all'?'All applicable learning outcomes':'Mixed FLN Mathematics Practice';
-  out+=buildSheet(s,selected,meta,label);
-  currentSheets.push(selected);
-  keys+='<div class="sgflnmath26_key"><h3>Worksheet '+s+' — Class '+cls+'</h3>'+selected.map((q,i)=>'<div class="sgflnmath26_keyitem"><strong>Q'+(i+1)+' ('+q.lo+'):</strong> '+esc(String(q.answer))+'</div>').join('')+'</div>';
-  currentKeys.push(selected);
- }
- $('printarea').innerHTML=out;$('keyarea').innerHTML=keys;
- $('output').classList.remove('sgflnmath26_hidden');$('keywrap').classList.add('sgflnmath26_hidden');
- $('previewtitle').textContent=sheetCount+' student worksheet(s) generated';
- ['another','print','pdf','keybtn'].forEach(k=>$(k).disabled=false);
- $('status').textContent='Successfully generated '+sheetCount+' worksheet(s) with '+count+' questions each.';
- $('output').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function printContent(content,title){
- const w=window.open('','_blank');
- if(!w){alert('Please allow pop-ups to print or save the worksheet.');return;}
- const css=Array.from(document.querySelectorAll('style')).map(x=>x.innerHTML).join('\n');
- w.document.open();
- w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+esc(title)+'</title><style>'+css+'body{background:#fff;padding:0}#sgflnmath26_app{max-width:none;margin:0;padding:0;background:#fff;border:0}#sgflnmath26_printarea{display:block!important}.sgflnmath26_sheet{box-shadow:none!important;border:0!important;margin:0!important;padding:0!important;border-radius:0!important}#sgflnmath26_printarea .sgflnmath26_sheet{break-after:page;page-break-after:always}#sgflnmath26_printarea .sgflnmath26_sheet:last-child{break-after:auto;page-break-after:auto}@page{size:A4 portrait;margin:12mm}</style></head><body><div id="sgflnmath26_app"><div id="sgflnmath26_printarea">'+content+'</div></div><script>window.onload=function(){setTimeout(function(){window.focus();window.print();},300)};<\/script></body></html>');
- w.document.close();
-}
-$('generate').addEventListener('click',generate);
-$('another').addEventListener('click',generate);
-$('class').addEventListener('change',syncControls);
-$('type').addEventListener('change',syncControls);
-$('guidebtn').addEventListener('click',()=>$('guide').classList.toggle('sgflnmath26_hidden'));
-$('print').addEventListener('click',()=>printContent($('printarea').innerHTML,'SmartGuruji FLN Maths Worksheet'));
-$('pdf').addEventListener('click',()=>printContent($('printarea').innerHTML,'SmartGuruji FLN Maths Worksheet — Save as PDF'));
-$('keybtn').addEventListener('click',()=>{$('keywrap').classList.remove('sgflnmath26_hidden');$('keywrap').scrollIntoView({behavior:'smooth'});});
-$('printkey').addEventListener('click',()=>printContent($('keyarea').innerHTML,'SmartGuruji FLN Maths Teacher Answer Key'));
-$('closekey').addEventListener('click',()=>$('keywrap').classList.add('sgflnmath26_hidden'));
-$('reset').addEventListener('click',()=>{
- $('class').value='8';$('level').value='practice';$('type').value='single';$('lo').value='LO-1';$('skill').value='number';$('sheets').value='1';$('questions').value='10';
- ['student','school','teacher','date'].forEach(k=>$(k).value='');
- $('printarea').innerHTML='';$('keyarea').innerHTML='';$('output').classList.add('sgflnmath26_hidden');$('keywrap').classList.add('sgflnmath26_hidden');
- ['another','print','pdf','keybtn'].forEach(k=>$(k).disabled=true);$('status').textContent='All settings have been reset.';syncControls();
-});
-syncControls();
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function escapeHTML(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+  function comma(n) { return Number(n).toLocaleString('en-IN'); }
+
+  var ONES = ['zero','one','two','three','four','five','six','seven','eight','nine'];
+  var TEENS = ['ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var TENS = ['', '', 'twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function underHundred(n) {
+    if (n < 10) return ONES[n];
+    if (n < 20) return TEENS[n - 10];
+    return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+  }
+  function numberToWords(n) {
+    n = Math.floor(Math.abs(n));
+    if (n < 100) return underHundred(n);
+    if (n < 1000) {
+      var h = Math.floor(n / 100), r = n % 100;
+      return ONES[h] + ' hundred' + (r ? ' and ' + underHundred(r) : '');
+    }
+    var th = Math.floor(n / 1000), rem = n % 1000;
+    return ONES[th] + ' thousand' + (rem ? (rem < 100 ? ' and ' : ', ') + numberToWords(rem) : '');
+  }
+  function expandedForm(n) {
+    var s = String(n), parts = [];
+    for (var i = 0; i < s.length; i++) {
+      var digit = Number(s.charAt(i));
+      if (digit) parts.push(String(digit * Math.pow(10, s.length - i - 1)));
+    }
+    return parts.join(' + ') || '0';
+  }
+  function getBaseMax(cls) { return Number(cls) <= 5 ? 999 : 9999; }
+  function getBounds(cls, difficulty) {
+    var baseMax = getBaseMax(cls);
+    var minOperand = baseMax === 999 ? 100 : 1000;
+    var factor = difficulty === 'guided' ? 0.68 : (difficulty === 'challenge' ? 1 : 0.86);
+    var arithmeticMax = Math.max(minOperand * 2, Math.floor(baseMax * factor));
+    return { baseMax: baseMax, maxVal: arithmeticMax, gradeMax: baseMax, minOperand: minOperand, digits: baseMax === 999 ? 3 : 4 };
+  }
+  function getLO1Bounds(cls, band) {
+    var isJunior = Number(cls) <= 5;
+    if (band === 'lower') return { min: 1, max: isJunior ? 99 : 999 };
+    if (band === 'upper') return { min: 100, max: isJunior ? 999 : 9999 };
+    return { min: 1, max: isJunior ? 999 : 9999 };
+  }
+  function updateClassHints() {
+    var isJunior = Number(elClass.value) <= 5;
+    $('class_hint').textContent = isJunior ? 'Maximum number: 999 (three-digit range).' : 'Maximum number: 9,999 (four-digit range).';
+    var lower = isJunior ? 'Lower: 1–99' : 'Lower: 1–999';
+    var upper = isJunior ? 'Higher: 100–999' : 'Higher: 100–9,999';
+    elNumberBand.options[0].text = 'Full Grade Range';
+    elNumberBand.options[1].text = lower;
+    elNumberBand.options[2].text = upper;
+    $('band_hint').textContent = isJunior ? 'LO-1 bands: 1–99 and 100–999 (Classes 4–5).' : 'LO-1 bands: 1–999 and 1,000–9,999 (Classes 6–10).';
+  }
+  function updateTypeUI() {
+    var type = elType.value;
+    elLOWrap.classList.toggle('sgflnmath26_hidden', type !== 'single');
+    elSkillWrap.classList.toggle('sgflnmath26_hidden', type !== 'skill');
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function dateDisplay(value) {
+    if (!value) return '________________';
+    var p = value.split('-');
+    return p.length === 3 ? p[2] + ' / ' + p[1] + ' / ' + p[0] : value;
+  }
+  function answerLines(count) {
+    var html = '';
+    for (var i = 0; i < (count || 1); i++) html += '<div class="sgflnmath26_answer_line"></div>';
+    return html;
+  }
+  function workBox() { return '<div class="sgflnmath26_workbox"></div>'; }
+  function verticalMath(a, b, op) {
+    return '<div class="sgflnmath26_vertical_grid"><div class="sgflnmath26_vertical"><div>' + comma(a) + '</div><div>' + op + ' ' + comma(b) + '</div><div class="sgflnmath26_math_line"></div></div></div>';
+  }
+  function wordSteps() {
+    return '<div class="sgflnmath26_steps">' +
+      '<p><strong>1. What is given?</strong> ______________________________________________</p>' +
+      '<p><strong>2. Which operation will you use?</strong> (+ / − / × / ÷) ______________</p>' +
+      '<p><strong>3. Show your working:</strong></p>' + workBox() +
+      '<p><strong>4. Final answer with unit:</strong> __________________________________</p>' +
+      '</div>';
+  }
+  function makeQuestion(lo, skill, title, body, answer) {
+    return { lo: lo, skill: skill, title: title, body: body, answer: String(answer) };
+  }
+  function randomNumber(b, min) { return randInt(min == null ? b.minOperand : min, b.maxVal); }
+  function additionPair(b) {
+    var min = b.minOperand, max = b.maxVal;
+    var a = randInt(min, Math.max(min, max - min));
+    var c = randInt(min, Math.max(min, max - a));
+    return [a, c];
+  }
+  function subtractionPair(b) {
+    var min = b.minOperand, max = b.maxVal;
+    var a = randInt(min * 2, max);
+    var c = randInt(min, a - min);
+    return [a, c];
+  }
+  function htmlTable(headers, rows) {
+    return '<table class="sgflnmath26_table"><thead><tr>' + headers.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (row) { return '<tr>' + row.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function barGraph(items) {
+    var max = Math.max.apply(null, items.map(function (x) { return x.value; }));
+    return '<div class="sgflnmath26_graph">' + items.map(function (item) {
+      return '<div class="sgflnmath26_graph_row"><span>' + escapeHTML(item.label) + '</span><div class="sgflnmath26_graph_track"><div class="sgflnmath26_graph_bar" style="width:' + Math.round(item.value / max * 100) + '%"></div></div><strong>' + item.value + '</strong></div>';
+    }).join('') + '</div>';
+  }
+  function clockSVG(hour, minute) {
+    var hAngle = ((hour % 12) + minute / 60) * 30 - 90;
+    var mAngle = minute * 6 - 90;
+    var hx = 60 + 25 * Math.cos(hAngle * Math.PI / 180);
+    var hy = 60 + 25 * Math.sin(hAngle * Math.PI / 180);
+    var mx = 60 + 38 * Math.cos(mAngle * Math.PI / 180);
+    var my = 60 + 38 * Math.sin(mAngle * Math.PI / 180);
+    var nums = '';
+    for (var i = 1; i <= 12; i++) {
+      var a = (i * 30 - 90) * Math.PI / 180;
+      nums += '<text x="' + (60 + 46 * Math.cos(a)).toFixed(1) + '" y="' + (64 + 46 * Math.sin(a)).toFixed(1) + '" font-size="9" font-weight="700" text-anchor="middle" fill="#111">' + i + '</text>';
+    }
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="Analogue clock" style="display:block;width:116px;height:116px">' +
+      '<circle cx="60" cy="60" r="55" fill="#fff" stroke="#111827" stroke-width="2.5"/>' + nums +
+      '<line x1="60" y1="60" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#111827" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="60" y1="60" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="60" r="3.5" fill="#111827"/></svg>';
+  }
+  function formatTime(h, m) { return h + ':' + String(m).padStart(2, '0'); }
+
+  /* LO-1: read, write and understand numbers. */
+  var LO1 = [
+    function (b) {
+      var n = randInt(b.lo1.min, b.lo1.max);
+      return makeQuestion('LO-1', 'numbers', 'Write the number name in words.',
+        '<p><strong>' + comma(n) + '</strong></p><p>Number name: ______________________________________________</p>', numberToWords(n));
+    },
+    function (b) {
+      var n = randInt(b.lo1.min, b.lo1.max);
+      return makeQuestion('LO-1', 'numbers', 'Write the numeral for the number name.',
+        '<p><strong>' + numberToWords(n) + '</strong></p><p>Numeral: __________________________</p>', comma(n));
+    },
+    function (b) {
+      var n = randInt(b.lo1.min, b.lo1.max);
+      return makeQuestion('LO-1', 'numbers', 'Write the number in expanded form.',
+        '<p><strong>' + comma(n) + '</strong></p><p>Expanded form: ____________________________________________</p>', expandedForm(n));
+    },
+    function (b) {
+      var placeMin = Math.max(b.lo1.min, b.lo1.max < 100 ? 10 : 100);
+      var n = randInt(placeMin, b.lo1.max);
+      var digits = String(n).split('').map(Number);
+      var labels = digits.length === 4 ? ['Thousands','Hundreds','Tens','Ones'] : (digits.length === 3 ? ['Hundreds','Tens','Ones'] : ['Tens','Ones']);
+      var rows = labels.map(function (label, i) { return [label, '________________']; });
+      return makeQuestion('LO-1', 'numbers', 'Identify the place and place value of each digit.',
+        '<p>Number: <strong>' + comma(n) + '</strong></p>' + htmlTable(['Place','Digit / Place Value'], rows),
+        labels.map(function (label, i) { return label + ': ' + digits[i] + ' / ' + digits[i] * Math.pow(10, digits.length - i - 1); }).join('; '));
+    },
+    function (b) {
+      var a = randInt(b.lo1.min, b.lo1.max), c = randInt(b.lo1.min, b.lo1.max);
+      return makeQuestion('LO-1', 'numbers', 'Compare the numbers using <, > or =.',
+        '<p>1. ' + comma(a) + ' [ ______ ] ' + comma(c) + '</p><p>2. ' + comma(c) + ' [ ______ ] ' + comma(a) + '</p>',
+        '1. ' + (a > c ? '>' : (a < c ? '<' : '=')) + '; 2. ' + (c > a ? '>' : (c < a ? '<' : '=')));
+    },
+    function (b) {
+      var nums = [randInt(b.lo1.min, b.lo1.max), randInt(b.lo1.min, b.lo1.max), randInt(b.lo1.min, b.lo1.max), randInt(b.lo1.min, b.lo1.max)];
+      var asc = nums.slice().sort(function (a, c) { return a - c; });
+      return makeQuestion('LO-1', 'numbers', 'Arrange the numbers in ascending order (smallest to greatest).',
+        '<div class="sgflnmath26_chips">' + shuffle(nums).map(function (n) { return '<span class="sgflnmath26_chip">' + comma(n) + '</span>'; }).join('') + '</div>' + answerLines(1),
+        asc.map(comma).join(', '));
+    },
+    function (b) {
+      var nums = [randInt(b.lo1.min, b.lo1.max), randInt(b.lo1.min, b.lo1.max), randInt(b.lo1.min, b.lo1.max), randInt(b.lo1.min, b.lo1.max)];
+      var desc = nums.slice().sort(function (a, c) { return c - a; });
+      return makeQuestion('LO-1', 'numbers', 'Arrange the numbers in descending order (greatest to smallest).',
+        '<div class="sgflnmath26_chips">' + shuffle(nums).map(function (n) { return '<span class="sgflnmath26_chip">' + comma(n) + '</span>'; }).join('') + '</div>' + answerLines(1),
+        desc.map(comma).join(', '));
+    },
+    function (b) {
+      var n = randInt(b.lo1.min + 1, b.lo1.max - 1);
+      return makeQuestion('LO-1', 'numbers', 'Write the predecessor and successor of the given number.',
+        '<p>__________ &nbsp;&nbsp; <strong>' + comma(n) + '</strong> &nbsp;&nbsp; __________</p>',
+        comma(n - 1) + ', ' + comma(n) + ', ' + comma(n + 1));
+    },
+    function (b) {
+      var step = pick(b.lo1.max > 999 ? [10, 25, 50, 100] : [2, 5, 10, 20]);
+      var start = randInt(b.lo1.min, Math.max(b.lo1.min, b.lo1.max - step * 4));
+      return makeQuestion('LO-1', 'numbers', 'Complete the number pattern.',
+        '<p><strong>' + [start, start + step, '____', start + step * 3, '____'].map(function (x) { return typeof x === 'number' ? comma(x) : x; }).join(' , ') + '</strong></p>',
+        comma(start + step * 2) + ', ' + comma(start + step * 4) + ' (add ' + step + ' each time)');
+    },
+    function (b) {
+      var digitCount = b.lo1.max < 100 ? 2 : (b.lo1.max > 999 ? 4 : 3);
+      var digits = shuffle([1,2,3,4,5,6,7,8,9]).slice(0, digitCount);
+      var largest = Number(digits.slice().sort(function (a,c) { return c-a; }).join(''));
+      var smallest = Number(digits.slice().sort(function (a,c) { return a-c; }).join(''));
+      return makeQuestion('LO-1', 'numbers', 'Use each digit only once to make the greatest and the smallest possible numbers.',
+        '<div class="sgflnmath26_chips">' + digits.map(function (d) { return '<span class="sgflnmath26_chip">' + d + '</span>'; }).join('') + '</div><p>Greatest: __________________ &nbsp; Smallest: __________________</p>',
+        'Greatest: ' + comma(largest) + '; Smallest: ' + comma(smallest));
+    }
+  ];
+
+  /* LO-2: four basic operations, including oral multiplication facts. */
+  var LO2_ADD = [
+    function (b) {
+      var p = additionPair(b);
+      return makeQuestion('LO-2', 'add', 'Add the numbers using the column method.', verticalMath(p[0], p[1], '+'), comma(p[0]) + ' + ' + comma(p[1]) + ' = ' + comma(p[0] + p[1]));
+    },
+    function (b) {
+      var min = b.minOperand, max = b.maxVal;
+      var a = randInt(min, max - 2 * min);
+      var c = randInt(min, max - a - min);
+      var d = randInt(min, max - a - c);
+      return makeQuestion('LO-2', 'add', 'Add three numbers.', '<p><strong>' + comma(a) + ' + ' + comma(c) + ' + ' + comma(d) + ' = ________</strong></p>' + workBox(), comma(a + c + d));
+    },
+    function (b) {
+      var p = additionPair(b), total = p[0] + p[1];
+      return makeQuestion('LO-2', 'add', 'Find the missing number.', '<p><strong>' + comma(p[0]) + ' + [ ______ ] = ' + comma(total) + '</strong></p>', comma(p[1]));
+    },
+    function (b) {
+      var p = additionPair(b), total = p[0] + p[1], wrong = Math.max(0, total - 10);
+      return makeQuestion('LO-2', 'add', 'Find and correct the mistake.', '<p>A student wrote: <strong>' + comma(p[0]) + ' + ' + comma(p[1]) + ' = ' + comma(wrong) + '</strong>.</p><p>Write the correct answer.</p>' + workBox(), comma(total));
+    }
+  ];
+  var LO2_SUB = [
+    function (b) {
+      var p = subtractionPair(b);
+      return makeQuestion('LO-2', 'sub', 'Subtract using the column method.', verticalMath(p[0], p[1], '−'), comma(p[0]) + ' − ' + comma(p[1]) + ' = ' + comma(p[0] - p[1]));
+    },
+    function (b) {
+      var p = subtractionPair(b), difference = p[0] - p[1];
+      return makeQuestion('LO-2', 'sub', 'Find the missing number.', '<p><strong>' + comma(p[0]) + ' − [ ______ ] = ' + comma(difference) + '</strong></p>', comma(p[1]));
+    },
+    function (b) {
+      var p = subtractionPair(b), difference = p[0] - p[1];
+      return makeQuestion('LO-2', 'sub', 'Subtract and check your answer using addition.', verticalMath(p[0], p[1], '−') + '<p>Check: ______ + ' + comma(p[1]) + ' = ' + comma(p[0]) + '</p>', 'Difference: ' + comma(difference) + '; Check: ' + comma(difference) + ' + ' + comma(p[1]) + ' = ' + comma(p[0]));
+    },
+    function (b) {
+      var p = subtractionPair(b), d = p[0] - p[1], choices = shuffle([d, d + 10, Math.max(0, d - 10)]);
+      return makeQuestion('LO-2', 'sub', 'Choose the correct answer.', '<p><strong>' + comma(p[0]) + ' − ' + comma(p[1]) + ' = ?</strong></p><p>(A) ' + comma(choices[0]) + ' &nbsp; (B) ' + comma(choices[1]) + ' &nbsp; (C) ' + comma(choices[2]) + '</p>', comma(d) + ' (Option ' + String.fromCharCode(65 + choices.indexOf(d)) + ')');
+    }
+  ];
+  var LO2_MUL = [
+    function (b) {
+      var maxMultiplier = Math.max(2, Math.min(9, Math.floor(b.maxVal / b.minOperand)));
+      var m = randInt(2, maxMultiplier), n = randInt(b.minOperand, Math.floor(b.maxVal / m));
+      return makeQuestion('LO-2', 'mul', 'Multiply a three-digit / four-digit number by a one-digit number.', verticalMath(n, m, '×'), comma(n) + ' × ' + m + ' = ' + comma(n * m));
+    },
+    function (b) {
+      var m, n;
+      if (b.gradeMax === 999) { m = randInt(2, 9); n = randInt(10, Math.floor(b.maxVal / m)); }
+      else { m = randInt(10, 19); n = randInt(100, Math.floor(b.maxVal / m)); }
+      return makeQuestion('LO-2', 'mul', 'Multiply using the correct place-value steps.', verticalMath(n, m, '×'), comma(n) + ' × ' + m + ' = ' + comma(n * m));
+    },
+    function () {
+      var a = randInt(3, 20), c = randInt(2, 12);
+      return makeQuestion('LO-2', 'mul', 'Oral multiplication practice: answer without a calculator.', '<p><strong>' + a + ' × ' + c + ' = ______ &nbsp;&nbsp;&nbsp; ' + c + ' × ' + a + ' = ______</strong></p>', a + ' × ' + c + ' = ' + (a * c) + '; ' + c + ' × ' + a + ' = ' + (a * c));
+    },
+    function (b) {
+      var m = randInt(2, 9), n = randInt(Math.max(2, Math.ceil(b.minOperand / m)), Math.floor(b.maxVal / m));
+      return makeQuestion('LO-2', 'mul', 'Find the missing factor.', '<p><strong>[ ______ ] × ' + m + ' = ' + comma(n * m) + '</strong></p>', comma(n));
+    }
+  ];
+  var LO2_DIV = [
+    function (b) {
+      var d = randInt(2, 9), qMin = Math.max(2, Math.ceil(b.minOperand / d)), qMax = Math.floor(b.maxVal / d), quotient = randInt(qMin, qMax), dividend = d * quotient;
+      return makeQuestion('LO-2', 'div', 'Divide the number. Write the quotient and remainder.', '<p><strong>' + comma(dividend) + ' ÷ ' + d + ' = ______</strong></p>' + workBox(), 'Quotient: ' + quotient + '; Remainder: 0');
+    },
+    function (b) {
+      var d = randInt(2, 9), qMin = Math.max(2, Math.ceil((b.minOperand + d) / d)), qMax = Math.floor((b.maxVal - d + 1) / d), quotient = randInt(qMin, qMax), remainder = randInt(1, d - 1), dividend = d * quotient + remainder;
+      return makeQuestion('LO-2', 'div', 'Solve the division with a remainder.', '<p><strong>' + comma(dividend) + ' ÷ ' + d + '</strong></p>' + workBox() + '<p>Quotient: ______ &nbsp; Remainder: ______</p>', 'Quotient: ' + quotient + '; Remainder: ' + remainder);
+    },
+    function (b) {
+      var d = b.gradeMax === 999 ? randInt(2, 9) : randInt(10, 25);
+      var qMin = Math.max(2, Math.ceil(b.minOperand / d)), qMax = Math.floor(b.maxVal / d), quotient = randInt(qMin, qMax), dividend = d * quotient;
+      return makeQuestion('LO-2', 'div', 'Divide by a one-digit / two-digit divisor.', '<p><strong>' + comma(dividend) + ' ÷ ' + d + ' = ______</strong></p>' + workBox(), 'Quotient: ' + quotient + '; Remainder: 0');
+    },
+    function () {
+      var a = randInt(12, 30), c = randInt(3, 12), product = a * c;
+      return makeQuestion('LO-2', 'div', 'Use the multiplication fact to complete the related divisions.', '<p>If <strong>' + a + ' × ' + c + ' = ' + product + '</strong>, then:</p><p>1. ' + product + ' ÷ ' + a + ' = ______ &nbsp;&nbsp; 2. ' + product + ' ÷ ' + c + ' = ______</p>', '1. ' + c + '; 2. ' + a);
+    }
+  ];
+  var LO2 = LO2_ADD.concat(LO2_SUB, LO2_MUL, LO2_DIV);
+
+  /* LO-3: word problems using the four basic operations. */
+  var LO3 = [
+    function (b) {
+      var p = additionPair(b), total = p[0] + p[1];
+      return makeQuestion('LO-3', 'word', 'Addition word problem.', '<p>A school library had <strong>' + comma(p[0]) + '</strong> storybooks. It received <strong>' + comma(p[1]) + '</strong> more books. How many storybooks does it have now?</p>' + wordSteps(), comma(p[0]) + ' + ' + comma(p[1]) + ' = ' + comma(total) + ' books');
+    },
+    function (b) {
+      var p = subtractionPair(b), remaining = p[0] - p[1];
+      return makeQuestion('LO-3', 'word', 'Subtraction word problem.', '<p>A farmer harvested <strong>' + comma(p[0]) + '</strong> mangoes. He sold <strong>' + comma(p[1]) + '</strong> mangoes. How many mangoes are left?</p>' + wordSteps(), comma(p[0]) + ' − ' + comma(p[1]) + ' = ' + comma(remaining) + ' mangoes');
+    },
+    function (b) {
+      var m = randInt(2, 6), n = randInt(Math.max(b.minOperand, Math.ceil(b.minOperand / m)), Math.floor(b.maxVal / m)), total = n * m;
+      return makeQuestion('LO-3', 'word', 'Multiplication word problem.', '<p>There are <strong>' + m + '</strong> boxes. Each box contains <strong>' + comma(n) + '</strong> pencils. How many pencils are there altogether?</p>' + wordSteps(), m + ' × ' + comma(n) + ' = ' + comma(total) + ' pencils');
+    },
+    function (b) {
+      var d = randInt(2, 9), qMin = Math.max(2, Math.ceil(b.minOperand / d)), q = randInt(qMin, Math.floor(b.maxVal / d)), total = d * q;
+      return makeQuestion('LO-3', 'word', 'Division word problem.', '<p>A teacher has <strong>' + comma(total) + '</strong> pencils and shares them equally among <strong>' + d + '</strong> classrooms. How many pencils will each classroom receive?</p>' + wordSteps(), comma(total) + ' ÷ ' + d + ' = ' + comma(q) + ' pencils per classroom');
+    },
+    function (b) {
+      var first = randInt(b.minOperand, Math.floor(b.maxVal * .55));
+      var added = randInt(b.minOperand, b.maxVal - first);
+      var total = first + added;
+      var used = randInt(1, Math.max(1, total - 1));
+      return makeQuestion('LO-3', 'word', 'Two-step word problem.', '<p>A school collected <strong>' + comma(first) + '</strong> notebooks on Monday and <strong>' + comma(added) + '</strong> notebooks on Tuesday. It distributed <strong>' + comma(used) + '</strong> notebooks to students. How many notebooks remain?</p>' + wordSteps(), comma(first) + ' + ' + comma(added) + ' − ' + comma(used) + ' = ' + comma(total - used) + ' notebooks');
+    }
+  ];
+
+  /* LO-4: everyday use of time, money, measurement and data. */
+  var LO4_TIME = [
+    function () {
+      var h = randInt(1, 12), m = pick([0, 5, 10, 15, 20, 30, 40, 45, 50, 55]);
+      return makeQuestion('LO-4', 'time', 'Read the analogue clock and write the time.', '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">' + clockSVG(h, m) + '<div><p>Time in numbers: __________________</p><p>Time in words: _________________________________</p></div></div>', formatTime(h, m) + ' (' + (m === 0 ? numberToWords(h) + " o’clock" : numberToWords(h) + ' hours and ' + numberToWords(m) + ' minutes past') + ')');
+    },
+    function () {
+      var h = randInt(1, 4), m = pick([15, 30, 45]), total = h * 60 + m;
+      return makeQuestion('LO-4', 'time', 'Convert hours and minutes into minutes.', '<p><strong>' + h + ' hours ' + m + ' minutes = ______ minutes</strong></p>' + answerLines(1), h + ' × 60 + ' + m + ' = ' + total + ' minutes');
+    },
+    function () {
+      var sh = randInt(8, 10), sm = pick([0, 15, 30]), dur = pick([60, 90, 105, 120, 150, 180]);
+      var start = sh * 60 + sm, end = start + dur, eh = Math.floor(end / 60), em = end % 60;
+      return makeQuestion('LO-4', 'time', 'Calculate the time taken by an activity.', '<p>A school programme starts at <strong>' + formatTime(sh, sm) + '</strong> and ends at <strong>' + formatTime(eh, em) + '</strong>. How long does it last?</p>' + answerLines(2), Math.floor(dur / 60) + (Math.floor(dur / 60) === 1 ? ' hour' : ' hours') + (dur % 60 ? ' ' + (dur % 60) + ' minutes' : '')); 
+    },
+    function () {
+      var rows = [['Period 1','9:00–9:40','English'],['Period 2','9:40–10:20','Mathematics'],['Period 3','10:20–11:00','Science']];
+      return makeQuestion('LO-4', 'time', 'Read the school timetable and answer the questions.', htmlTable(['Period','Time','Subject'], rows) + '<p>1. How many minutes is each period? ________</p><p>2. Which subject starts at 10:20? __________________</p>', '1. 40 minutes; 2. Science');
+    }
+  ];
+  var LO4_MONEY = [
+    function (b) {
+      var cap = b.gradeMax === 999 ? 250 : 1800;
+      var p1 = randInt(20, cap), p2 = randInt(15, cap), p3 = randInt(10, cap);
+      var total = p1 + p2 + p3;
+      if (total > b.gradeMax) { p1 = 75; p2 = 65; p3 = 45; total = p1 + p2 + p3; }
+      return makeQuestion('LO-4', 'money', 'Read the shopping bill and find the total amount.', htmlTable(['Item','Price'], [['Notebook','₹ ' + p1],['Pen set','₹ ' + p2],['Drawing book','₹ ' + p3],['Total','₹ ______']]), '₹ ' + p1 + ' + ₹ ' + p2 + ' + ₹ ' + p3 + ' = ₹ ' + total);
+    },
+    function (b) {
+      var paid = b.gradeMax === 999 ? pick([200, 500]) : pick([500, 1000, 2000, 5000]);
+      var spent = randInt(50, Math.min(paid - 10, b.gradeMax));
+      return makeQuestion('LO-4', 'money', 'Calculate the change received.', '<p>You buy school supplies for <strong>₹ ' + spent + '</strong> and pay <strong>₹ ' + paid + '</strong>. How much change should you receive?</p>' + answerLines(2), '₹ ' + paid + ' − ₹ ' + spent + ' = ₹ ' + (paid - spent));
+    },
+    function (b) {
+      var unit = b.gradeMax === 999 ? randInt(10, 60) : randInt(100, 350);
+      var qty = randInt(2, 5), total = unit * qty;
+      if (total > b.gradeMax) { unit = 50; total = unit * qty; }
+      return makeQuestion('LO-4', 'money', 'Find the cost of multiple items.', '<p>One geometry box costs <strong>₹ ' + unit + '</strong>. What is the cost of <strong>' + qty + '</strong> geometry boxes?</p>' + answerLines(2), '₹ ' + unit + ' × ' + qty + ' = ₹ ' + total);
+    },
+    function (b) {
+      var x = b.gradeMax === 999 ? 150 : 1250, y = b.gradeMax === 999 ? 125 : 1125;
+      return makeQuestion('LO-4', 'money', 'Compare two prices.', '<p>Bag A costs <strong>₹ ' + x + '</strong>. Bag B costs <strong>₹ ' + y + '</strong>.</p><p>1. Which bag costs more? __________</p><p>2. How much more? __________</p>', (x > y ? 'Bag A' : 'Bag B') + ' costs more by ₹ ' + Math.abs(x - y));
+    }
+  ];
+  var LO4_MEASURE = [
+    function (b) {
+      var m = randInt(2, b.gradeMax === 999 ? 8 : 18), cm = randInt(10, 90), total = m * 100 + cm;
+      return makeQuestion('LO-4', 'measurement', 'Convert metres and centimetres into centimetres.', '<p><strong>' + m + ' m ' + cm + ' cm = ______ cm</strong></p>' + answerLines(1), m + ' × 100 + ' + cm + ' = ' + total + ' cm');
+    },
+    function (b) {
+      if (b.gradeMax === 999) {
+        var g1 = randInt(150, 450), g2 = randInt(100, 450);
+        return makeQuestion('LO-4', 'measurement', 'Add the weights given in grams.', '<p>Packet A weighs <strong>' + g1 + ' g</strong> and Packet B weighs <strong>' + g2 + ' g</strong>. Find the total weight.</p>' + answerLines(1), g1 + ' g + ' + g2 + ' g = ' + (g1 + g2) + ' g');
+      }
+      var kg = randInt(2, 8), g = pick([100, 250, 500, 750]), total = kg * 1000 + g;
+      return makeQuestion('LO-4', 'measurement', 'Convert kilograms and grams into grams.', '<p><strong>' + kg + ' kg ' + g + ' g = ______ g</strong></p>' + answerLines(1), total + ' g');
+    },
+    function (b) {
+      if (b.gradeMax === 999) {
+        var ml1 = randInt(200, 450), ml2 = randInt(100, 350);
+        return makeQuestion('LO-4', 'measurement', 'Add the capacities given in millilitres.', '<p>A jug contains <strong>' + ml1 + ' mL</strong> of water. Another <strong>' + ml2 + ' mL</strong> is poured into it. Find the total capacity.</p>' + answerLines(1), ml1 + ' mL + ' + ml2 + ' mL = ' + (ml1 + ml2) + ' mL');
+      }
+      var l = randInt(2, 8), ml = pick([100, 250, 500, 750]), total = l * 1000 + ml;
+      return makeQuestion('LO-4', 'measurement', 'Convert litres and millilitres into millilitres.', '<p><strong>' + l + ' L ' + ml + ' mL = ______ mL</strong></p>' + answerLines(1), total + ' mL');
+    },
+    function () {
+      var a = randInt(12, 45), c = randInt(10, 35), total = 2 * (a + c);
+      return makeQuestion('LO-4', 'measurement', 'Find the perimeter of a rectangle.', '<p>A rectangular garden is <strong>' + a + ' m</strong> long and <strong>' + c + ' m</strong> wide. Find its perimeter.</p>' + answerLines(2), '2 × (' + a + ' + ' + c + ') = ' + total + ' m');
+    }
+  ];
+  var LO4_DATA = [
+    function () {
+      var vals = [randInt(12, 38), randInt(12, 38), randInt(12, 38), randInt(12, 38)];
+      var total = vals.reduce(function (a,c) { return a+c; }, 0);
+      return makeQuestion('LO-4', 'data', 'Read the table and find the total number of students.', htmlTable(['House','Red','Blue','Green','Yellow'], [['Students', vals[0], vals[1], vals[2], vals[3]]]) + '<p>Total students = __________________</p>', vals.join(' + ') + ' = ' + total + ' students');
+    },
+    function () {
+      var items = [{label:'Cricket',value:randInt(15,40)},{label:'Kabaddi',value:randInt(15,40)},{label:'Kho-Kho',value:randInt(15,40)}];
+      var high = items.reduce(function (a,c) { return a.value > c.value ? a : c; });
+      var low = items.reduce(function (a,c) { return a.value < c.value ? a : c; });
+      return makeQuestion('LO-4', 'data', 'Read the bar graph and answer the questions.', '<p>Students’ favourite games:</p>' + barGraph(items) + '<p>1. Which game is most popular? __________</p><p>2. Which game is least popular? __________</p><p>3. How many students chose these games altogether? __________</p>', 'Most: ' + high.label + ' (' + high.value + '); Least: ' + low.label + ' (' + low.value + '); Total: ' + items.reduce(function (a,c) { return a+c.value; },0));
+    },
+    function () {
+      var a = randInt(20, 50), c = randInt(20, 50), d = randInt(20, 50), max = Math.max(a,c,d), min = Math.min(a,c,d);
+      return makeQuestion('LO-4', 'data', 'Read the data table and find the difference.', htmlTable(['Day','Monday','Tuesday','Wednesday'], [['Books issued',a,c,d]]) + '<p>1. How many books were issued in all? __________</p><p>2. Find the difference between the greatest and least numbers. __________</p>', 'Total: ' + (a+c+d) + ' books; Difference: ' + (max-min));
+    },
+    function () {
+      var values = [randInt(2,6),randInt(2,6),randInt(2,6)], labels = ['Mango','Guava','Banana'];
+      var max = Math.max.apply(null, values), total = values.reduce(function(a,c){return a+c;},0)*5;
+      return makeQuestion('LO-4', 'data', 'Read the pictograph. One symbol represents 5 trees.', htmlTable(['Tree','Number of symbols'], labels.map(function (label,i) { return [label, '★ '.repeat(values[i])]; })) + '<p>1. How many trees are represented altogether? ______</p><p>2. Which tree has the highest count? ______</p>', 'Total: ' + total + ' trees; Highest: ' + labels[values.indexOf(max)]);
+    }
+  ];
+  var LO4 = LO4_TIME.concat(LO4_MONEY, LO4_MEASURE, LO4_DATA);
+  var ALL = LO1.concat(LO2, LO3, LO4);
+  var SKILL_GROUPS = {
+    numbers: LO1, add: LO2_ADD, sub: LO2_SUB, mul: LO2_MUL, div: LO2_DIV,
+    word: LO3, time: LO4_TIME, money: LO4_MONEY, measurement: LO4_MEASURE, data: LO4_DATA
+  };
+  var LO_TITLES = {
+    'LO-1': 'Read, write and understand numbers',
+    'LO-2': 'Perform addition, subtraction, multiplication and division',
+    'LO-3': 'Solve word problems using the four basic operations',
+    'LO-4': 'Apply mathematics in daily life: time, money, measurement and data'
+  };
+  var SKILL_TITLES = {
+    numbers:'Number Reading, Writing and Place Value', add:'Addition', sub:'Subtraction', mul:'Multiplication', div:'Division',
+    word:'Word Problems', time:'Time and Clock', money:'Money and Shopping', measurement:'Measurement', data:'Data and Graphs'
+  };
+
+  function repeatVaried(pool, count) {
+    var result = [], bag = [];
+    if (!pool.length) return result;
+    while (result.length < count) {
+      if (!bag.length) bag = shuffle(pool);
+      result.push(bag.pop());
+    }
+    return result;
+  }
+  function distributeAcross(groups, count) {
+    var result = [], base = Math.floor(count / groups.length), extra = count % groups.length;
+    groups.forEach(function (group, index) {
+      result = result.concat(repeatVaried(group, base + (index < extra ? 1 : 0)));
+    });
+    return shuffle(result);
+  }
+  function selectGenerators(type, lo, skill, count) {
+    if (type === 'single') {
+      var group = lo === 'LO-1' ? LO1 : (lo === 'LO-2' ? LO2 : (lo === 'LO-3' ? LO3 : LO4));
+      return repeatVaried(group, count);
+    }
+    if (type === 'skill') return repeatVaried(SKILL_GROUPS[skill] || [], count);
+    if (type === 'all') return distributeAcross([LO1, LO2, LO3, LO4], count);
+    return repeatVaried(ALL, count);
+  }
+  function buildObservationTable(student, date) {
+    var rows = [
+      ['LO-1: Number Sense','□','□','□'],
+      ['LO-2: Basic Operations','□','□','□'],
+      ['LO-3: Word Problems','□','□','□'],
+      ['LO-4: Daily-Life Maths','□','□','□']
+    ];
+    return '<div class="sgflnmath26_observation"><h3>Teacher Observation and Progress Record</h3>' +
+      htmlTable(['Learning Skill','Not Yet Achieved','Developing','Achieved'], rows) +
+      '<p><strong>Teacher’s comments / next steps:</strong></p>' + answerLines(2) +
+      '<div class="sgflnmath26_sheet_footer"><span>Student: ' + student + '</span><span>Date: ' + date + '</span><span>Teacher Signature: __________________</span></div></div>';
+  }
+  function buildWorksheet(config, sheetNo, sheetCount, questions, outcomeText, bounds) {
+    var student = escapeHTML(elStudent.value.trim()) || '________________________';
+    var school = escapeHTML(elSchool.value.trim()) || '________________________________';
+    var teacher = escapeHTML(elTeacher.value.trim()) || '____________________';
+    var date = dateDisplay(elDate.value);
+    var activities = questions.map(function (item, index) {
+      return '<section class="sgflnmath26_activity"><h3 class="sgflnmath26_activity_title"><span class="sgflnmath26_tag">' + item.lo + '</span>Question ' + (index + 1) + ': ' + item.title + '</h3><div>' + item.body + '</div></section>';
+    }).join('');
+    var limitText = bounds.gradeMax === 999 ? 'Number limit: up to 999 (Classes 4–5)' : 'Number limit: up to 9,999 (Classes 6–10)';
+    return '<article class="sgflnmath26_sheet"><div class="sgflnmath26_watermark">SmartGuruji</div><div class="sgflnmath26_sheet_inner">' +
+      '<div class="sgflnmath26_sheet_top"><div class="sgflnmath26_brand">SmartGuruji – FLN Maths Practice 2026–27</div><div class="sgflnmath26_sheet_no">Sheet ' + sheetNo + ' of ' + sheetCount + '</div></div>' +
+      '<div class="sgflnmath26_meta">' +
+      '<div class="sgflnmath26_meta_item"><strong>Class:</strong> ' + config.cls + '</div><div class="sgflnmath26_meta_item"><strong>Subject:</strong> Mathematics</div>' +
+      '<div class="sgflnmath26_meta_item"><strong>Student:</strong> ' + student + '</div><div class="sgflnmath26_meta_item"><strong>Date:</strong> ' + date + '</div>' +
+      '<div class="sgflnmath26_meta_item"><strong>School:</strong> ' + school + '</div><div class="sgflnmath26_meta_item"><strong>Teacher:</strong> ' + teacher + '</div></div>' +
+      '<div class="sgflnmath26_outcome"><strong>Learning Outcome:</strong> ' + escapeHTML(outcomeText) + '<br><strong>Practice Level:</strong> ' + escapeHTML(config.levelName) + ' &nbsp; | &nbsp; <strong>' + limitText + '</strong></div>' +
+      '<div class="sgflnmath26_instructions"><strong>Instructions:</strong> Read each question carefully. Show your working wherever needed. Write the correct unit with your answer. Do not use a calculator unless your teacher permits it.</div>' +
+      activities + buildObservationTable(student, date) +
+      '<div class="sgflnmath26_sheet_footer"><span>Prepared for Teachers and Students | SmartGuruji</span><span>Class ' + config.cls + ' | Sheet ' + sheetNo + '</span></div>' +
+      '</div></article>';
+  }
+  function buildAnswerKey(sheetNo, sheetCount, questions, outcomeText, cls, levelName) {
+    var rows = questions.map(function (item, index) {
+      return '<div class="sgflnmath26_key_item"><strong>Question ' + (index + 1) + ' (' + item.lo + ' – ' + SKILL_TITLES[item.skill] + '):</strong> ' + escapeHTML(item.answer) + '</div>';
+    }).join('');
+    return '<article class="sgflnmath26_key_sheet"><h3>Answer Key – Sheet ' + sheetNo + ' of ' + sheetCount + ' | Class ' + cls + ' | ' + escapeHTML(levelName) + '</h3><p><strong>Learning Outcome / Practice:</strong> ' + escapeHTML(outcomeText) + '</p>' + rows + '</article>';
+  }
+  var currentConfig = null;
+  function generatePracticeSheets() {
+    var cls = Number(elClass.value), level = elLevel.value, type = elType.value;
+    var lo = elLO.value, skill = elSkill.value;
+    var sheetCount = Number(elSheetCount.value) || 1;
+    var activityCount = Number(elActivityCount.value) || 10;
+    var levelName = elLevel.options[elLevel.selectedIndex].text;
+    var bounds = getBounds(cls, level);
+    bounds.lo1 = getLO1Bounds(cls, elNumberBand.value);
+    var outcomeText = type === 'single' ? LO_TITLES[lo] : (type === 'skill' ? SKILL_TITLES[skill] : (type === 'all' ? 'All Four Learning Outcomes (LO-1 to LO-4)' : 'Mixed Practice: LO-1 to LO-4'));
+    var config = { cls: cls, level: level, levelName: levelName };
+    var sheetsHTML = '', keysHTML = '';
+    for (var s = 1; s <= sheetCount; s++) {
+      var factories = selectGenerators(type, lo, skill, activityCount);
+      var questions = factories.map(function (factory) { return factory(bounds, level); });
+      sheetsHTML += buildWorksheet(config, s, sheetCount, questions, outcomeText, bounds);
+      keysHTML += buildAnswerKey(s, sheetCount, questions, outcomeText, cls, levelName);
+    }
+    elSheets.innerHTML = sheetsHTML;
+    elKeyContainer.innerHTML = keysHTML;
+    currentConfig = config;
+    elOutputWrap.classList.remove('sgflnmath26_hidden');
+    elKeyWrap.classList.add('sgflnmath26_hidden');
+    elPreview.textContent = 'Generated: Class ' + cls + ' | ' + levelName + ' | ' + sheetCount + ' sheet(s) | ' + activityCount + ' questions per sheet.';
+    elStatus.textContent = 'Practice sheet generated successfully. The Teacher Answer Key is available separately.';
+    btnAnother.disabled = false; btnPrint.disabled = false; btnPdf.disabled = false; btnKey.disabled = false;
+    elOutputWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  var PRINT_CSS = '\
+    @page{size:A4 portrait;margin:12mm;}\
+    *{box-sizing:border-box;}\
+    body{margin:0;padding:0;background:#fff;color:#111827;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.42;}\
+    .sgflnmath26_sheet{position:relative;overflow:hidden;padding:10px 12px;margin:0 0 12px;border:1.3pt solid #111;border-radius:5px;break-after:page;page-break-after:always;}\
+    .sgflnmath26_sheet:last-child,.sgflnmath26_key_sheet:last-child{break-after:auto;page-break-after:auto;}\
+    .sgflnmath26_watermark{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);color:rgba(100,116,139,.05);font-size:56pt;font-weight:900;white-space:nowrap;}\
+    .sgflnmath26_sheet_inner{position:relative;z-index:1;}\
+    .sgflnmath26_sheet_top{display:flex;justify-content:space-between;gap:8px;padding-bottom:5px;margin-bottom:7px;border-bottom:1.5pt solid #111;}\
+    .sgflnmath26_brand{font-size:12pt;font-weight:800;color:#1e40af;}\
+    .sgflnmath26_sheet_no{font-size:9pt;border:1pt solid #333;padding:2px 7px;}\
+    .sgflnmath26_meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:6px 0 8px;}\
+    .sgflnmath26_meta_item{padding:4px 6px;border:1pt solid #555;font-size:9pt;}\
+    .sgflnmath26_outcome,.sgflnmath26_instructions{padding:5px 7px;margin-bottom:7px;border:1pt solid #444;font-size:9pt;}\
+    .sgflnmath26_instructions{border-style:dashed;}\
+    .sgflnmath26_activity{padding:7px 8px;margin-bottom:7px;border:1pt solid #888;border-radius:4px;break-inside:avoid;page-break-inside:avoid;}\
+    .sgflnmath26_activity_title{margin:0 0 4px;font-size:10pt;}\
+    .sgflnmath26_tag{display:inline-block;padding:0 5px;margin-right:4px;border:1pt solid #333;font-size:8.5pt;}\
+    .sgflnmath26_vertical{display:inline-block;min-width:100px;padding:5px 8px;border:1pt solid #555;text-align:right;font-family:monospace;font-size:12pt;}\
+    .sgflnmath26_math_line{min-height:22px;border-top:1.5pt solid #111;margin-top:3px;}\
+    .sgflnmath26_workbox{min-height:43px;border:1pt solid #555;margin:4px 0;}\
+    .sgflnmath26_answer_line{height:20px;border-bottom:1pt dotted #555;margin:3px 0;}\
+    .sgflnmath26_chips{display:flex;gap:6px;margin:5px 0;}\
+    .sgflnmath26_chip{padding:2px 7px;border:1pt solid #333;}\
+    .sgflnmath26_table{width:100%;border-collapse:collapse;margin:5px 0;font-size:9pt;}\
+    .sgflnmath26_table th,.sgflnmath26_table td{padding:3px 5px;border:1pt solid #333;}\
+    .sgflnmath26_table th{background:#f1f5f9;}\
+    .sgflnmath26_steps{padding:5px 7px;border:1pt dashed #555;font-size:9pt;}\
+    .sgflnmath26_steps p{margin:3px 0;}\
+    .sgflnmath26_observation{padding:6px;margin-top:8px;border:1.2pt solid #111;break-inside:avoid;page-break-inside:avoid;}\
+    .sgflnmath26_observation h3{margin:0 0 4px;font-size:10pt;}\
+    .sgflnmath26_sheet_footer{display:flex;justify-content:space-between;gap:6px;padding-top:5px;margin-top:7px;border-top:1pt solid #666;font-size:8pt;}\
+    .sgflnmath26_key_sheet{padding:10px;margin-bottom:12px;border:1.5pt solid #0f766e;break-after:page;page-break-after:always;}\
+    .sgflnmath26_key_sheet h3{font-size:12pt;margin:0 0 7px;padding-bottom:5px;border-bottom:1.5pt solid #0f766e;}\
+    .sgflnmath26_key_item{padding:5px 0;border-bottom:1pt dashed #aaa;font-size:9.5pt;}\
+    .sgflnmath26_graph{max-width:420px;}\
+    .sgflnmath26_graph_row{display:grid;grid-template-columns:80px 1fr 25px;gap:6px;margin:3px 0;font-size:9pt;}\
+    .sgflnmath26_graph_track{height:13px;border:1pt solid #555;}\
+    .sgflnmath26_graph_bar{height:100%;background:#cbd5e1;}\
+  ';
+  function printContent(content, title) {
+    if (!content || !content.trim()) { elStatus.textContent = 'Generate a worksheet first.'; return; }
+    var win = window.open('', '_blank');
+    if (!win) { elStatus.textContent = 'The print window was blocked. Allow pop-ups for this page and try again.'; return; }
+    win.document.open();
+    win.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHTML(title) + '</title><style>' + PRINT_CSS + '</style></head><body>' + content + '<script>window.addEventListener("load",function(){window.focus();window.print();});<\/script></body></html>');
+    win.document.close();
+  }
+  function showAnswerKey() {
+    elKeyWrap.classList.remove('sgflnmath26_hidden');
+    elKeyWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function resetAll() {
+    $('form').reset();
+    elDate.value = todayISO();
+    updateClassHints(); updateTypeUI();
+    elSheets.innerHTML = ''; elKeyContainer.innerHTML = '';
+    elOutputWrap.classList.add('sgflnmath26_hidden'); elKeyWrap.classList.add('sgflnmath26_hidden');
+    elPreview.textContent = ''; elStatus.textContent = 'All settings and generated sheets have been cleared.';
+    btnAnother.disabled = true; btnPrint.disabled = true; btnPdf.disabled = true; btnKey.disabled = true;
+    currentConfig = null;
+  }
+
+  $('btn_guide').addEventListener('click', function () { elGuide.classList.toggle('sgflnmath26_hidden'); });
+  $('close_guide').addEventListener('click', function () { elGuide.classList.add('sgflnmath26_hidden'); });
+  elType.addEventListener('change', updateTypeUI);
+  elClass.addEventListener('change', updateClassHints);
+  btnGenerate.addEventListener('click', generatePracticeSheets);
+  btnAnother.addEventListener('click', generatePracticeSheets);
+  btnPrint.addEventListener('click', function () { printContent(elSheets.innerHTML, 'SmartGuruji FLN Maths Student Worksheet'); });
+  btnPdf.addEventListener('click', function () { printContent(elSheets.innerHTML, 'SmartGuruji FLN Maths Worksheet – Save as PDF'); });
+  btnKey.addEventListener('click', showAnswerKey);
+  $('print_key').addEventListener('click', function () { printContent(elKeyContainer.innerHTML, 'SmartGuruji FLN Maths Teacher Answer Key'); });
+  $('close_key').addEventListener('click', function () { elKeyWrap.classList.add('sgflnmath26_hidden'); });
+  btnReset.addEventListener('click', resetAll);
+
+  elDate.value = todayISO();
+  updateClassHints();
+  updateTypeUI();
 })();
 </script>
 </body>
